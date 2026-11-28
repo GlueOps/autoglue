@@ -28,14 +28,14 @@ __metadata:
   linkType: hard
 
 "@asamuzakjp/dom-selector@npm:^10.0.3":
-  version: 10.0.7
-  resolution: "@asamuzakjp/dom-selector@npm:10.0.7"
+  version: 10.0.8
+  resolution: "@asamuzakjp/dom-selector@npm:10.0.8"
   dependencies:
     bidi-js: "npm:^1.1.0"
     css-tree: "npm:^3.2.1"
     is-potential-custom-element-name: "npm:^1.0.1"
     lru-cache: "npm:^11.5.3"
-  checksum: 10/d1130e9d589836cb927b17fabbf7f003422409cb387ddb1ec8f8fc0c687dd46b91a53a025442d053d0d4cee447d57d5a97ac692f816310214ef86a8496865759
+  checksum: 10/9a6848adca2dfdebdc6af3888e3d54973bcc27be0b96ddedb87af3ee98d79fe4f2ad7e23ad13a1427f48e9fe0a2f3b6a78fa3283c2c41341add021f20c277921
   languageName: node
   linkType: hard
 
