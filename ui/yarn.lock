@@ -7648,11 +7648,11 @@ __metadata:
   linkType: hard
 
 "systeminformation@npm:^5.22.11":
-  version: 5.33.26
-  resolution: "systeminformation@npm:5.33.26"
+  version: 5.33.27
+  resolution: "systeminformation@npm:5.33.27"
   bin:
     systeminformation: lib/cli.js
-  checksum: 10/f8a3a05287994ca3aa15cf842110e90e9d1dc4a42fae7c3caefe8b2c728c7cfb1ee84cf2e3663d2e013b365c8f55cf5996f33de53e7454bfedabeaa99ebde47b
+  checksum: 10/b80dc9a9f27f29af2711107ca522c7ffeeae4de440d827150bf28a58e2073d4d01f7be2eca6764dd6e4f0d60279d5f5e521cd5d558d4e87ffbbcd05bbbc1cd76
   conditions: (os=darwin | os=linux | os=win32 | os=freebsd | os=openbsd | os=netbsd | os=sunos | os=android)
   languageName: node
   linkType: hard
