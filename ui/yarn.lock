@@ -6976,9 +6976,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-resizable-panels@npm:4.16.0":
-  version: 4.16.0
-  resolution: "react-resizable-panels@npm:4.16.0"
+"react-resizable-panels@npm:4.16.1":
+  version: 4.16.1
+  resolution: "react-resizable-panels@npm:4.16.1"
   peerDependencies:
     "@types/react": ^18.2.6 || ^19.0.0
     react: ^18.0.0 || ^19.0.0
@@ -6986,7 +6986,7 @@ __metadata:
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10/25a0dd8f969c65bb4615fc1943d9b1c83c8f1a6a3f4bcf29ba3aefbca23d2b4ef6d97b0c46f1818528b4028c980e1ecea7ad4b75092cad4d1eb7e8147d87981b
+  checksum: 10/cdb4bc99dbe828ddccde334c712da454a943c5334cdbb13edd80a4582559ae0ce4c078ecc8a15e98e9290910017dc762bb168b67e0521cad902ddffa22a2013c
   languageName: node
   linkType: hard
 
@@ -7996,7 +7996,7 @@ __metadata:
     react-dom: "npm:^19.2.3"
     react-hook-form: "npm:^7.70.0"
     react-icons: "npm:^5.5.0"
-    react-resizable-panels: "npm:4.16.0"
+    react-resizable-panels: "npm:4.16.1"
     react-router-dom: "npm:^7.11.0"
     recharts: "npm:3.10.1"
     shadcn: "npm:4.23.0"
