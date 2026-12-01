@@ -2474,469 +2474,469 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ast@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ast@npm:1.15.0"
+"@swagger-api/apidom-ast@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ast@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-error": "npm:^1.15.0"
+    "@swagger-api/apidom-error": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     unraw: "npm:^3.0.0"
-  checksum: 10/2861478733e247879914241eec49358dd94edf5f5ce5c4c8dcb8c5f5943b4f3e655b76393a3fa1d856543d3d70f148f865542eab67671a3fbb6cff87bd0545c6
+  checksum: 10/77f9a36b6af5e9b00ca90be3cb7e7bb6927373493e0cd831967b14d40a1f8fdbdc314194f8951814aee3361c9b6c648b42090b8225cb7c0f21164f83593d5704
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-core@npm:^1.14.0, @swagger-api/apidom-core@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-core@npm:1.15.0"
+"@swagger-api/apidom-core@npm:^1.14.0, @swagger-api/apidom-core@npm:^1.15.0, @swagger-api/apidom-core@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-core@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-ast": "npm:^1.15.0"
-    "@swagger-api/apidom-error": "npm:^1.15.0"
+    "@swagger-api/apidom-ast": "npm:^1.16.0"
+    "@swagger-api/apidom-error": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     minim: "npm:~0.23.8"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     short-unique-id: "npm:^5.3.2"
     ts-mixer: "npm:^6.0.3"
-  checksum: 10/44b527f3489223f94b2fd2823a9ebf830d6143d830818bff193dc7743cf942392b644f2abf704701a11c7868f79204e387fc00736b82b83f805644f2e25cf09f
+  checksum: 10/874d4e6512315768fb050ec11c3b70186fd1a5e5c3a9cfb8a90507865dabbfcba2f77b5eeca24be85ad44d7ec8e96788ca6ff874b0baa018f009ce85411b30eb
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-error@npm:^1.14.0, @swagger-api/apidom-error@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-error@npm:1.15.0"
+"@swagger-api/apidom-error@npm:^1.14.0, @swagger-api/apidom-error@npm:^1.15.0, @swagger-api/apidom-error@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-error@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.20.7"
-  checksum: 10/e489a0d57da7f628c128a9c70b7f0d0e900490e62fdc4f05f415e2c9915eede9cf9edf933ef80cef9481a08ee354d2256af5239bfdb618af59cc22c26a49a59e
+  checksum: 10/a2cd84a425b2eca046fe65f54ad8b5feb3fa0b7f6a57d9d0a777873f25f84f193d86fd3abb1244325e85fc5c2df4f2ae2297d880ed9e022a3f28b7d585a66de2
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-json-pointer@npm:^1.14.0, @swagger-api/apidom-json-pointer@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-json-pointer@npm:1.15.0"
+"@swagger-api/apidom-json-pointer@npm:^1.14.0, @swagger-api/apidom-json-pointer@npm:^1.15.0, @swagger-api/apidom-json-pointer@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-json-pointer@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-error": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-error": "npm:^1.16.0"
     "@swaggerexpert/json-pointer": "npm:^2.10.1"
-  checksum: 10/f8c8a20c7fa01a2b3bb1a51d4532d8534c8e5913ba4127d1530d959bcee0393e16be19d44861537ce18032b1fb472a3e41f53b010572cd6a06cdb0050dffed5d
+  checksum: 10/aeaf75730a75c4a4a32a3927616faec2be70c89c640489bde845f4ef5bea8b8c86aa0cde7e19453783c5e629d32bea3f21e118147f816476a41d6867f5411869
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-a2a-1@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-a2a-1@npm:1.15.0"
+"@swagger-api/apidom-ns-a2a-1@npm:^1.15.0, @swagger-api/apidom-ns-a2a-1@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-a2a-1@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.3"
-  checksum: 10/132d32cd04ee41ec171616ffb47e053c0dec3bb5af2e8594ea98a15177aa9c6f9aa5455500eaf0016a4e9b6f3786197681980eb0932f6fa325bbe9330bf55534
+  checksum: 10/86dc45e04d8b002a11a7939a5fa02d479a50970aedc61efba76f21ed48f886425c0b298374f702936c3b41586c1b4bb0709f2c9d8cb83933788d4ea688f474b2
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-api-design-systems@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-api-design-systems@npm:1.15.0"
+"@swagger-api/apidom-ns-api-design-systems@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-api-design-systems@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-error": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-error": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.3"
-  checksum: 10/5086576a7bff540f2d4f2b2b57d2af586e03a3d0139364d2249d1587cda00e0de8cdeb3cd7e03842a3ab11a028bb0cf51de30541d42c91712d6c1d3d4f710eea
+  checksum: 10/3f732e2ae5b505ba691580db7c80026f9cd71214fb565fe5f7f275d7778678f766cf4311a2ed6f9e6c777e1a2704d00e55af0d41ca4f0a74860dc9c761d92742
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-arazzo-1@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-arazzo-1@npm:1.15.0"
+"@swagger-api/apidom-ns-arazzo-1@npm:^1.15.0, @swagger-api/apidom-ns-arazzo-1@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-arazzo-1@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.3"
-  checksum: 10/15bd0f3df31e594cb95560823fdeb904f6d784bd7a302217645e36f9590daeb91760fa0de3c2333f256f3c9eb14f209b6148392a00fa0dcd68b08c5eaf1d4036
+  checksum: 10/272447b317f01e87c5844ea8f890bee524d3457b52907cf48b70a1d93bb72017405f6f5bcfdd90a18c52bd1fa9afced6d0ce412b44825e8e02d5ae4b797db874
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-asyncapi-2@npm:^1.14.0, @swagger-api/apidom-ns-asyncapi-2@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-asyncapi-2@npm:1.15.0"
+"@swagger-api/apidom-ns-asyncapi-2@npm:^1.14.0, @swagger-api/apidom-ns-asyncapi-2@npm:^1.15.0, @swagger-api/apidom-ns-asyncapi-2@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-asyncapi-2@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-json-schema-draft-7": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-json-schema-draft-7": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.3"
-  checksum: 10/2906103d71ee8547c8abb049b7f04ccd261df14af6812f9760c89b00082d1a4d8c1910f5ee0beec159e2a7fbc327b0b1be6691df98b2d684db236eab11e9a331
+  checksum: 10/1054556962e9b8f5e86aa7eae30273c29363e46fb17815fc7628e851e74b8dd456f77f984b5dbebd6a0dfbd4e93a29b579ba933ab47a12670492b6eafdfe41fc
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-asyncapi-3@npm:^1.14.0, @swagger-api/apidom-ns-asyncapi-3@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-asyncapi-3@npm:1.15.0"
+"@swagger-api/apidom-ns-asyncapi-3@npm:^1.14.0, @swagger-api/apidom-ns-asyncapi-3@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-asyncapi-3@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-asyncapi-2": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-asyncapi-2": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.3"
-  checksum: 10/519106094a559e92741e476b8aa8958f351bbb8f607af9fa5e6367fba87aa0b350dd8a1a5b971d5c08f5a74698dba68eeb81ae491344d00d41f099d4ee620e90
+  checksum: 10/69783827bcbf652f39c3443fc14a467396e4c5f899b0d2ab6517e395772908e6a3f298701454d127af390b03b04e7d3a0f7d067fbd4522784ee587944ead4a25
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-json-schema-2019-09@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-json-schema-2019-09@npm:1.15.0"
+"@swagger-api/apidom-ns-json-schema-2019-09@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-json-schema-2019-09@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-error": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-json-schema-draft-7": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-error": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-json-schema-draft-7": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.4"
-  checksum: 10/548dc9e0c34925d3688c1c6150b50d27303d18aab63161e4e1f7dc4a00cd2810b16b8371851508a64fa82264d958bf3070ed1bee59028fab1b77ffd758f4a28d
+  checksum: 10/ab66cf5944f20ad7eb898d0fd6847f1e7e6bea73436e2cb950621f921ac9558528045111b8460f20bf770c36a0b139d98284038281f42defccc363a05b28fda6
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-json-schema-2020-12@npm:^1.14.0, @swagger-api/apidom-ns-json-schema-2020-12@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-json-schema-2020-12@npm:1.15.0"
+"@swagger-api/apidom-ns-json-schema-2020-12@npm:^1.14.0, @swagger-api/apidom-ns-json-schema-2020-12@npm:^1.15.0, @swagger-api/apidom-ns-json-schema-2020-12@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-json-schema-2020-12@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-error": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-json-schema-2019-09": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-error": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-json-schema-2019-09": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.4"
-  checksum: 10/68eea6072c33fbdefff9cf5d2283e052d3ef12109de6aa58cabc9b6173dec62c8f399f867ab8d444add3fdf967dd60804c59f2f8b5176175078438ac298a0f27
+  checksum: 10/6f81f0adae64a45ac96e3e6a6fc41bc0e797b776128c6fcbf6bbcd2faecd542419eb4a37129b63fe447bc35d46da4ca863bf4a6e98a963cde904d79edd57b018
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-json-schema-draft-4@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-json-schema-draft-4@npm:1.15.0"
+"@swagger-api/apidom-ns-json-schema-draft-4@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-json-schema-draft-4@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-ast": "npm:^1.15.0"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
+    "@swagger-api/apidom-ast": "npm:^1.16.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.4"
-  checksum: 10/2519208ecec29a52c5075873487c74d81480d3a26c907edfded9b5737562f1b61f313826b222abc328499b439563cf0a0e247e714bc31d461ca57ff55ebe7c2d
+  checksum: 10/c9f45e019a97dac7ce3c6b0245c0e66283201f0eafdf82f63fdd9b663ff569f2c4ad1e6cc9b65efd0998734eb1eaae964b9c4cbcf9b3054d6d4e30ed75e67c74
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-json-schema-draft-6@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-json-schema-draft-6@npm:1.15.0"
+"@swagger-api/apidom-ns-json-schema-draft-6@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-json-schema-draft-6@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-error": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-json-schema-draft-4": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-error": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-json-schema-draft-4": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.4"
-  checksum: 10/4b9d2a5197f3493455f41c671767f23b210f1451dc418032b3d19a381cfd7fd13002a023491658e3cc9be270e8e06ad7f527c28bce17fa466decdb46479affe0
+  checksum: 10/242aa3c62d93f0895dea15d6dddf20a00b4c04490a78691df295a370110f18dafe7db4ffaa4ae2fd8607da7cf470886eaed0f5ea01c6d6253163605e882ac129
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-json-schema-draft-7@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-json-schema-draft-7@npm:1.15.0"
+"@swagger-api/apidom-ns-json-schema-draft-7@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-json-schema-draft-7@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-error": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-json-schema-draft-6": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-error": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-json-schema-draft-6": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.4"
-  checksum: 10/bfb9ce6edb953d275fc49a49b2086447a0f0d6548e2583593f6a45e7a1a20ef9d76146aa1b9de41b81ef80e41dd20f8d6936dc2e41b5db5e14fc86dce4fd9933
+  checksum: 10/4ad592d264505f71bd1d35f64e3a1e2e0b63e4d37b476c21374d639d7c5644f7212a03fa49df5778702aaf0beae139df7dd9d6a8c71dec4affcc5df1800a317a
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-openapi-2@npm:^1.14.0, @swagger-api/apidom-ns-openapi-2@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-openapi-2@npm:1.15.0"
+"@swagger-api/apidom-ns-openapi-2@npm:^1.14.0, @swagger-api/apidom-ns-openapi-2@npm:^1.15.0, @swagger-api/apidom-ns-openapi-2@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-openapi-2@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-error": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-json-schema-draft-4": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-error": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-json-schema-draft-4": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.3"
-  checksum: 10/530eaddf43595f7ff399fb40b9f633a2dc171f9d33a6da776185e61b07da085e8368c489f9a1238cd5ae7a449fc4f75394fc2a76a79f1d770fc12133d20b357d
+  checksum: 10/97298712b9c3a3cbf52da96e158e7ffc5e397920d0a107355ff4af325263cfacbf27798f578e2dcb626854dd2bfe98dae16594a27f3f17fe0973d1820b404594
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-openapi-3-0@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-openapi-3-0@npm:1.15.0"
+"@swagger-api/apidom-ns-openapi-3-0@npm:^1.15.0, @swagger-api/apidom-ns-openapi-3-0@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-openapi-3-0@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-error": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-json-schema-draft-4": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-error": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-json-schema-draft-4": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.3"
-  checksum: 10/b481022262bb114835e0ff05e0deba0de9f27766946bb6e8f836761d9ca8e865671fbd0ae9a3f0907d42b62f0bf0b6ed91b9a1d61fb132ebb8a43b719f16618b
+  checksum: 10/1b05c3b7f5079ca8693239bb9d3b0f8fa00d638ec573c7d80fd37da64e65a0a30a289b7bfa6580e7f7ce325e84dcb116298a1b10d9342b96cc0881aea65c0c89
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-openapi-3-1@npm:^1.14.0, @swagger-api/apidom-ns-openapi-3-1@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-openapi-3-1@npm:1.15.0"
+"@swagger-api/apidom-ns-openapi-3-1@npm:^1.14.0, @swagger-api/apidom-ns-openapi-3-1@npm:^1.15.0, @swagger-api/apidom-ns-openapi-3-1@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-openapi-3-1@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-ast": "npm:^1.15.0"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-json-pointer": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-3-0": "npm:^1.15.0"
+    "@swagger-api/apidom-ast": "npm:^1.16.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-json-pointer": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-openapi-3-0": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.3"
-  checksum: 10/339c06b5f54176678731ed43a020e4bdd1fe087e2a2664a7b4e1e26f567fe5844ae4571159a03e7570fd0faf93fa320cbde740c6204cc853c43c493fec0b9cca
+  checksum: 10/dcc0aa98dfa24d8f96bfcae319204b9395ed4c3f7bccec54e65459dc0413168d68547867060e89bc32396273c6736879ec6639a888923f5fddab41d74ca4a669
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-ns-openapi-3-2@npm:^1.14.0, @swagger-api/apidom-ns-openapi-3-2@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-ns-openapi-3-2@npm:1.15.0"
+"@swagger-api/apidom-ns-openapi-3-2@npm:^1.14.0, @swagger-api/apidom-ns-openapi-3-2@npm:^1.15.0, @swagger-api/apidom-ns-openapi-3-2@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-ns-openapi-3-2@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-ast": "npm:^1.15.0"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-json-pointer": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-3-0": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.15.0"
+    "@swagger-api/apidom-ast": "npm:^1.16.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-json-pointer": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-openapi-3-0": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     ts-mixer: "npm:^6.0.3"
-  checksum: 10/6232491ee0c4361f94fc92d9c2158868d96e06a64d91659fba9bc63a70881097faa7e048a6bf4000abaa0357554f201b70f9c374a96391cfbe33f09119256ff1
+  checksum: 10/24ae7022477f6e91087ec5d67b945b319ee4659f5f0987daca97f687a872b42a80376d120a7de42a6522dbf209855b7bbba97fa4c34c2ea3f6f5102f41926ef5
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-a2a-json-1@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-a2a-json-1@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-a2a-json-1@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-a2a-1": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-a2a-1": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/5752e822878527437cde1a19f41782f64d38cd488083750316b19735c397f8d22ad388d59339cb255a2797fa1070a54d678a433803015f42f0d14bbc5927c9e2
+  checksum: 10/96c00dd5d0689994f780195162236bc1248ed99826555542aa0ef9e68da0d26673b566fc9005fdbfda329da5c324af21d82aff6c3b5192b1abf0cea516a9552c
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-a2a-yaml-1@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-a2a-yaml-1@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-a2a-yaml-1@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-a2a-1": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-a2a-1": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/e6441b7fc29d4609a7cef63972e084cf78785ff9e4d3f8418c10dbbe76844e26634c4b965e1ceca5f878bddb49b729ab1fed7fdaf2f48acdbb2e0e600001eaf6
+  checksum: 10/bf577c445cb89d8413871752ec3c2e883cd3e4b6d5614eac02a65ac1995f87a4392d71cb40caaefd5677ad96783cd4b86e45b02109ec9808fc4f918834d3d15c
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-api-design-systems-json@npm:^1.14.0, @swagger-api/apidom-parser-adapter-api-design-systems-json@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-api-design-systems-json@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-api-design-systems-json@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-api-design-systems": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-api-design-systems": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/2ce2136edd9d380ed1aa3b096efb37d923e5847ef90a8f617fad79e643b89e30d6d6431b08434cabc11b65f354d8193b6c6872a78aec113013517d7124e5c29f
+  checksum: 10/52e87a83724a60210e703575630abdc3ad17155f2989d367d3a6fda858c3085c1d0834669706d878342f346c6a483bc4b3e8a20056722ed69447cb50b7427115
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-api-design-systems-yaml@npm:^1.14.0, @swagger-api/apidom-parser-adapter-api-design-systems-yaml@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-api-design-systems-yaml@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-api-design-systems-yaml@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-api-design-systems": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-api-design-systems": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/9f70bf1b1335442412ff31c37eb2973b30766fba29651e635b01617c744316340b65893323b44de403579f2d75fe8d120f231970213970cddce86988e828a53f
+  checksum: 10/40230f931ad1eb3262cbd93649e8f8a29193b79498b913334449f3fe24bc9868724831c98184b65049c0cc20ee8d5e93b73bd7849c1c14c8d6b7b13d94d9d2d7
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-arazzo-json-1@npm:^1.14.0, @swagger-api/apidom-parser-adapter-arazzo-json-1@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-arazzo-json-1@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-arazzo-json-1@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-arazzo-1": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-arazzo-1": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/752b9c1616a58a85193ebd08075a1d6779fef3c5d0fa69cc16855ccf4ad8ad25e8d7d0132169e4e0c5cbcd91c110f9d92e7470ba3350dee65f428ed021de2d06
+  checksum: 10/3d7beb556a2a9be370e9e29c9ecab8dff98edb8acf5de144a5a820caacf0672ca6f8279390ae2d1236afcd99524a2cdc9ea20eccb55d690b26545f61654f3a8b
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-arazzo-yaml-1@npm:^1.14.0, @swagger-api/apidom-parser-adapter-arazzo-yaml-1@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-arazzo-yaml-1@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-arazzo-yaml-1@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-arazzo-1": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-arazzo-1": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/797244373df5d417f2e52f493632db1f968dce8203c9342052cdf9de095ed8965a241205d39af73ad11919f5ca6599d657e4b53037a776cb4744ddcd55733979
+  checksum: 10/a346540592ae32a5b289a552b30da413f3955887eb1817b17be1a3468bc4042d1e4267d7281f2afac99e3ab9f2dd956dcabad6be8ce53d63634f6a5ce4288ddd
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-asyncapi-json-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-asyncapi-json-2@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-asyncapi-json-2@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-asyncapi-json-2@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-asyncapi-2": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-asyncapi-2": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/5f56370fab4da429fcf709e4a640e57178e3dd1d20cf740e4247aff6dfc2d78e8c6855f27edd8f7fd0ba016526e8e828347b7079956cb58e7d9978a2ca630ce9
+  checksum: 10/22b88da0f78a930540fcf3ba40d7a57e751e4bf89143dd34ff461903b55137a39c3a27d70e0b73dba60ca4964143b8246765430bf8ec3b339feb966e198701ef
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-asyncapi-json-3@npm:^1.14.0, @swagger-api/apidom-parser-adapter-asyncapi-json-3@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-asyncapi-json-3@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-asyncapi-json-3@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-asyncapi-3": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-asyncapi-3": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/acf007349a0f3d9748eb86f2808efd553fbf00419f871eb2b9eade64de6d340e0058b6a930c22d006752f7f4ba8862745e1236c6cb3622a6754edc35a390f98c
+  checksum: 10/b8c7b848721735f89c675e79da071a8cb35a92e726c124c7a2a4676419e8f4392ebc0e0b6ae4db1dacd6672a22b640b9f5cc20cafd297a9ece4e9b287bc3ee96
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-asyncapi-yaml-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-asyncapi-yaml-2@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-asyncapi-yaml-2@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-asyncapi-yaml-2@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-asyncapi-2": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-asyncapi-2": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/641d29a8743e86b191150b34df51e2ad6221da62261771eafe5d17e1dce6625a0281c22d7c7b92b65e4e69d8fb8d42738ad0c5472c8ce79025ef88a3ffc9b647
+  checksum: 10/be0b15ac2ee3db21e8cfc920027c97c821fca9f3c1bf6aa6e8a3efc17c986cc8afd92c5450c67ee9421b0c6e61f30f9db0935e47d93ed8f12aabb30612f19093
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-asyncapi-yaml-3@npm:^1.14.0, @swagger-api/apidom-parser-adapter-asyncapi-yaml-3@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-asyncapi-yaml-3@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-asyncapi-yaml-3@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-asyncapi-3": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-asyncapi-3": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/ff57376d7a4e4cfbbdfdc474c8650fcc3993041e2cadbab5068129a0cb1762ce3638899d31b8771ac95435ea321bb7824606ae90d5ad2826a9ff4fee1048e640
+  checksum: 10/f8cc6e41513a1e36852e0804dd31698124fd91e9b68a7e32fca4049d21c3a1a66208fe52fddef89c3358f5ecab314a8911df81140789253e445bf68eab30a7a3
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-json-schema-json-2020-12@npm:^1.14.0, @swagger-api/apidom-parser-adapter-json-schema-json-2020-12@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-json-schema-json-2020-12@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-json-schema-json-2020-12@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/85d2b27ef90ec84c1f39b6c4954a58f7d283c8c144bc3970e753f4980e3dfddd6f8b36f23ba098e1c04475eb5f3119c48fa40f662f29188b2b01950e1518710a
+  checksum: 10/751525265a9a385c7a894754de8d041076169a215c259538058734dc068b3593491357323826aa49690d6743fe84cfb8f5a1b5b73253f895cd63823c68ab9646
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-json-schema-yaml-2020-12@npm:^1.14.0, @swagger-api/apidom-parser-adapter-json-schema-yaml-2020-12@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-json-schema-yaml-2020-12@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-json-schema-yaml-2020-12@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/dcbae69619462c7312391bbc480b7fadab1cb1b096ccde6ab4ed98058ffd9b242209fec4f5d5a45cc926d29ba92bc2a5c2cd52bdbd9a1088b1c43f0a3352f8eb
+  checksum: 10/aceb6d7443e969c0d4f3f3707c8ecd3d8a53bf709da4468abbc30ee59774e1f035970b841a0e03d48e7ef5a394aac969c88ec56e4d48776edd0912eeb90717c7
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-parser-adapter-json@npm:^1.14.0, @swagger-api/apidom-parser-adapter-json@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-json@npm:1.15.0"
+"@swagger-api/apidom-parser-adapter-json@npm:^1.14.0, @swagger-api/apidom-parser-adapter-json@npm:^1.15.0, @swagger-api/apidom-parser-adapter-json@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-json@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-ast": "npm:^1.15.0"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-error": "npm:^1.15.0"
+    "@swagger-api/apidom-ast": "npm:^1.16.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-error": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     node-gyp: "npm:latest"
     ramda: "npm:~0.30.0"
@@ -2944,145 +2944,145 @@ __metadata:
     tree-sitter: "npm:=0.21.1"
     tree-sitter-json: "npm:=0.24.8"
     web-tree-sitter: "npm:=0.24.5"
-  checksum: 10/2e9b90b64c299b14b9fa148fd1b44d1967bd3786e9b17f624f87a6ec1e03c497b31be9e4de16a055a64dd81201435122dc3c490285098f72b71ec3f1535961d9
+  checksum: 10/f3c8c2cc23cbad3f9235805e0e7e1a7f9064e0e7749d50c441f7c7b807d8092e9fae04fb87f3fc4e5456f9410e6615b1094136ded88c0d9866bc72ca6ab688e8
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-openapi-json-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-json-2@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-json-2@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-openapi-json-2@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-2": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-openapi-2": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/95bcb0abf82ee09150334d00667b47f12da719053760c51db1f4cd1f1f5614bf3ee888f82ac95b3fa008993ac4a23ad47e7eeee2873ce011c27d6204a783e270
+  checksum: 10/0c2b40aa0beb807359d78a89a4023f312ab97247c86f22ac78998e12f28b1190f9d07c925cc14528201e02630f2a07f79184192cd8dd7c0d2b108b5e205ac3ca
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-openapi-json-3-0@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-json-3-0@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-json-3-0@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-openapi-json-3-0@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-3-0": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-openapi-3-0": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/0c069fe6b2bd998c630910e890ce83b2a1e251f5d1c6fec8784af63a75a371d55e1dd0cd5ae150824c7dbd5865733d9ccdda640ab80f49d4340c60375bc94255
+  checksum: 10/b78f2bd55341fd387a4472dc3d1c24d4dec8dcc75eb9356f666094ff1f3f64cdc35d2849aba7dcc19f98039f187240f71198db217b5d5626b79ae41594b507d8
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-openapi-json-3-1@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-json-3-1@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-json-3-1@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-openapi-json-3-1@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/ce284ece0bd346400638027b5552e7ea27e067b0063aa37748aa5c583bf0b41924a9237d22285fb8986ecea35a0150540fe34c67379a63182e1fb78cbe434987
+  checksum: 10/1bbb15a922f8dfb23490a7037329d28da7a5b0af78f80bd537747b81471616b16dffa43dff5e732d3de0c8cf06c20eef2e9fa1caa70428c633a2700729aadab8
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-openapi-json-3-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-json-3-2@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-json-3-2@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-openapi-json-3-2@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-3-2": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-openapi-3-2": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/5da3f14d7969b603506666cdac201c34130e1c21bd00e9607a4a080bd0b1e20c01b9dbee1c502bc91ed54b385d94cb26b87cb179a4ad7923db11acab984acf62
+  checksum: 10/07fc7c8b0b13415af2b1a37e2174049b3002ca37d15b274812fffa443172f946b56a776f83161734b912285cb897fe74355f7ff4ac5ad2e252f67ad3b62b5e20
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-openapi-yaml-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-yaml-2@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-yaml-2@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-openapi-yaml-2@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-2": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-openapi-2": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/79e300bcc32c926c738bf4085acbc7e42f3b5d8b152ad204356fa29b54f8e70132461b59f725453b636892fde708390be028fd9c0b6e76c845bca36babeac701
+  checksum: 10/4adfa201dd7946d6f68503544ed10f67c8891af89d4c1aa78a8628fc81e5bd159b4162556d2d50226d5bbf6bcf9f404e943a41df226afe8f8da90295871973f1
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-openapi-yaml-3-0@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-yaml-3-0@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-yaml-3-0@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-openapi-yaml-3-0@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-3-0": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-openapi-3-0": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/b7e98dd80bc88f86df8d0170fee283e7f53dfb7c652b7caef936efaa304d3dad72d0b22bc212241e23c488b90f814befae4a51a851fba700ad0cec76ec12f34c
+  checksum: 10/56788a5a8fadd0d5c4cf65e548925122afbf7b7b1ae2a7d4686a9c6798024049f53bcfa614db2fbf08f93f61ec60087e64ca2060ffb9722066e0ff5726238b7b
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-openapi-yaml-3-1@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-yaml-3-1@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-yaml-3-1@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-openapi-yaml-3-1@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/ca620bc2c0f4e99424034761786ed111c80788c1a004bc6b67d154200c80aa53cb353627bd104bf2a4b11acd0d862f6acefb4f7cf9b6c690eb87257deecbe0d6
+  checksum: 10/82064f94fff7d31d103506abd8d39b38c68c84461b71ab915bb77e8418e945dfab285daac79a9f0fdf3e10f281b45ed36811a966f46644038f4ebd9484fc538d
   languageName: node
   linkType: hard
 
 "@swagger-api/apidom-parser-adapter-openapi-yaml-3-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-yaml-3-2@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-yaml-3-2@npm:1.15.0"
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-openapi-yaml-3-2@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-3-2": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.15.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-ns-openapi-3-2": "npm:^1.16.0"
+    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/1a706d04b64cf2ed4cc2ab932f5a5af99c5d667949836c7aca30881d3b9c750413443d816e21143564a69283bb421de4249c80d08ba6bda3bb72d753098fb350
+  checksum: 10/0c3a68cbe36aad72657c0190596bbd09afda5cca5a6cd60a056558eaf690127376deb2234ff56a5f85c42ec41fc52508169003d75b00dbb4b6ae9f3b9e02b210
   languageName: node
   linkType: hard
 
-"@swagger-api/apidom-parser-adapter-yaml-1-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-yaml-1-2@npm:^1.15.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-parser-adapter-yaml-1-2@npm:1.15.0"
+"@swagger-api/apidom-parser-adapter-yaml-1-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-yaml-1-2@npm:^1.15.0, @swagger-api/apidom-parser-adapter-yaml-1-2@npm:^1.16.0":
+  version: 1.16.0
+  resolution: "@swagger-api/apidom-parser-adapter-yaml-1-2@npm:1.16.0"
   dependencies:
     "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-ast": "npm:^1.15.0"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-error": "npm:^1.15.0"
+    "@swagger-api/apidom-ast": "npm:^1.16.0"
+    "@swagger-api/apidom-core": "npm:^1.16.0"
+    "@swagger-api/apidom-error": "npm:^1.16.0"
     "@tree-sitter-grammars/tree-sitter-yaml": "npm:=0.7.1"
     "@types/ramda": "npm:~0.30.0"
     ramda: "npm:~0.30.0"
     ramda-adjunct: "npm:^5.0.0"
     tree-sitter: "npm:=0.22.4"
     web-tree-sitter: "npm:=0.24.5"
-  checksum: 10/afd6f6911f7f3a700322f5064e167e582e128f71b76dae83320e3b90f2c1dc04551705e7ebb5a04889b9a856ee53ade35b86e7a0ae41aaea1fbcf6efb52b93d6
+  checksum: 10/bdb8b07e1e6d026e4d919deb60da3bfef94f1d711607f0c7b445a0026d4d856efa5f80103745395d91ea5e36c468f79493071bb78033928feb8daa657343587d
   languageName: node
   linkType: hard
 
