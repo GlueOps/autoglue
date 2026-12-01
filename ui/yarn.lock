@@ -4162,11 +4162,11 @@ __metadata:
   linkType: hard
 
 "brace-expansion@npm:^5.0.12, brace-expansion@npm:^5.0.8":
-  version: 5.1.1
-  resolution: "brace-expansion@npm:5.1.1"
+  version: 5.1.2
+  resolution: "brace-expansion@npm:5.1.2"
   dependencies:
     balanced-match: "npm:^4.0.2"
-  checksum: 10/89e2a491b6ef139d6616359f17e9b38c2b1ea436c743d6e3469072866299b7e34f20235835551b356924d3eacbdf4b923328f637f7a58efb942ef26f8637fb98
+  checksum: 10/cd8109849fc4a8688a8f99fba0fe461f1f0f821bfb534ea7c74f6068b46521d1bd2bbdd10d59b1a23e2ce1e14def98498518e790efad2534c37e862d522dfd71
   languageName: node
   linkType: hard
 
