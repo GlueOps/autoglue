@@ -6073,15 +6073,15 @@ __metadata:
   linkType: hard
 
 "lucide-react@npm:^1.0.0":
-  version: 1.84.0
-  resolution: "lucide-react@npm:1.84.0"
+  version: 1.85.0
+  resolution: "lucide-react@npm:1.85.0"
   peerDependencies:
     "@types/react": "*"
     react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10/43f3b0b8d8d80a49926d0da128a5ef7f803288461500ce675ca1da7674aade68163186fa631fc02e402e566a72c6d46223da0b9dd73f058c6d240f4214446591
+  checksum: 10/ddfadb018427b52918899223410d01f65f6be7c2ae47637f08c38e0aa6c55267f2e85d5f25a7f758560956dc070a8d73b38c148f4cd3ee07e2c0d482c29b9f3a
   languageName: node
   linkType: hard
 
