@@ -4695,9 +4695,9 @@ __metadata:
   linkType: hard
 
 "electron-to-chromium@npm:^1.5.486":
-  version: 1.5.498
-  resolution: "electron-to-chromium@npm:1.5.498"
-  checksum: 10/1fbfc6eaab1ee403a8b02a5caee84f3b700e9b9f339e855e58a26dd58d882cb41eabac9f9399470c35de81bfcdff2e89c41422026513573268f94cfec578e0a7
+  version: 1.5.499
+  resolution: "electron-to-chromium@npm:1.5.499"
+  checksum: 10/6ba97798dbe5fb6aebd6bd8e13fd5908a3d4b4056933328b922da6b6e954756da3879a8d9f8014d7dcc2e6adfe966e110bb7d3b6d6899f47e8d7cc3b6dbc68f8
   languageName: node
   linkType: hard
 
