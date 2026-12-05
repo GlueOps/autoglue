@@ -8027,9 +8027,9 @@ __metadata:
   linkType: hard
 
 "undici@npm:^7.11.0, undici@npm:^7.30.1":
-  version: 7.30.4
-  resolution: "undici@npm:7.30.4"
-  checksum: 10/31030a93ef21e8d8e4a520013ab16822d6e257446c619beade7f370eb9f8529029c43fdd757cbe1af7bea3202f29a0988c3c13dbb822f70023387a3af169d8bd
+  version: 7.30.5
+  resolution: "undici@npm:7.30.5"
+  checksum: 10/aadb277129a9ba7e1c9fa60caf8378b010fb157dbd30b4bf5ad4f4be86f2d65906b2734a3df455198085406de3ffdb85ba0dfa048825fcdfdb4317a425565d75
   languageName: node
   linkType: hard
 
