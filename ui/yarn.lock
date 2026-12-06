@@ -7699,9 +7699,9 @@ __metadata:
   linkType: hard
 
 "tinyexec@npm:^1.0.2":
-  version: 1.4.0
-  resolution: "tinyexec@npm:1.4.0"
-  checksum: 10/2b926427589e5587bf106e0822742915ff98b193e6369403837b270a3df5dfc1859bbf5b3f34f408312219cf0a14a2bc099fabbd5215fb84a34e79a71d5e3667
+  version: 1.5.0
+  resolution: "tinyexec@npm:1.5.0"
+  checksum: 10/c191cf7a3db26e8b3c9c2ea9b983442b83c18c5fb2f1e08c2df06f83147cc349c2b776a7c4e5932503a9f7bc8438a371ce0b8a08491916147770d46a28714714
   languageName: node
   linkType: hard
 
@@ -7716,9 +7716,9 @@ __metadata:
   linkType: hard
 
 "tinyrainbow@npm:^3.1.0":
-  version: 3.2.0
-  resolution: "tinyrainbow@npm:3.2.0"
-  checksum: 10/27089c12ad4b18439fbdd651bf9d076584aad9b2a36da36ba841d6bd31156f5489e15497b2377162478277cb89cf6ea6a323be401fd9d55794a6963b65fe55d4
+  version: 3.2.1
+  resolution: "tinyrainbow@npm:3.2.1"
+  checksum: 10/59639a462d627541e89f397054807420c8330d2be9eeaf24832a3cb20fbfa8954652b8e2a1ccd46073499f2f4b5df7d1e65156bb08970ac8f088b9a85c3b562a
   languageName: node
   linkType: hard
 
