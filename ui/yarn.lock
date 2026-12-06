@@ -5,15 +5,6 @@ __metadata:
   version: 10
   cacheKey: 10
 
-"@apitools/openapi-parser@npm:0.0.33":
-  version: 0.0.33
-  resolution: "@apitools/openapi-parser@npm:0.0.33"
-  dependencies:
-    swagger-client: "npm:^3.29.3"
-  checksum: 10/d29edf74397a5fc06aed567904f24ff9790f9c80f364f8a540a3871017f9a35e2328b8d40382e860ea53af812118c8316a5642a721d228f0d679766392358df8
-  languageName: node
-  linkType: hard
-
 "@asamuzakjp/css-color@npm:^7.1.3":
   version: 7.2.0
   resolution: "@asamuzakjp/css-color@npm:7.2.0"
@@ -315,15 +306,6 @@ __metadata:
   peerDependencies:
     "@babel/core": ^7.0.0-0
   checksum: 10/fd5fae15b84e581098bba8ebc541915cd3eb46fd8212a45cde9e142d20f023e4e23105f58f3a1fcb287a74d80b47a02e34c9f90d8cf91c97411b38314ed69c00
-  languageName: node
-  linkType: hard
-
-"@babel/runtime-corejs3@npm:^7.20.7, @babel/runtime-corejs3@npm:^7.22.15, @babel/runtime-corejs3@npm:^7.26.10":
-  version: 7.29.17
-  resolution: "@babel/runtime-corejs3@npm:7.29.17"
-  dependencies:
-    core-js-pure: "npm:^3.48.0"
-  checksum: 10/8d0ffab7cd81d1f06d37b57e6d8ec6a312bc8c0e5f3d8b8ce375dc87f5057b693a637e8fd11dca8274f69a9da8c3e1bc742a61fb3dfaa05594d568a5cea490a8
   languageName: node
   linkType: hard
 
@@ -2418,10 +2400,92 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@scarf/scarf@npm:=1.4.0":
-  version: 1.4.0
-  resolution: "@scarf/scarf@npm:1.4.0"
-  checksum: 10/1b39a18fa29e91cfbc134c588e20c5f01a1b21ec4473614123801155b48378e9c3bf72adaca8c67e433ae951ab653268e9502cc5733230d8927532f74a6b89c9
+"@scalar/helpers@npm:0.21.2":
+  version: 0.21.2
+  resolution: "@scalar/helpers@npm:0.21.2"
+  checksum: 10/d01db4b2e1ca87b5c2467c3c57327d6782c967a1b40e90c9ea30adffcf197f82bbe9451bc7dad1bf67e476b7d804cb49a557889228bb8be8e43e05d94ce3740b
+  languageName: node
+  linkType: hard
+
+"@scalar/json-magic@npm:0.24.2":
+  version: 0.24.2
+  resolution: "@scalar/json-magic@npm:0.24.2"
+  dependencies:
+    "@scalar/helpers": "npm:0.21.2"
+    pathe: "npm:^2.0.3"
+    undici: "npm:^8.14.0"
+    yaml: "npm:^2.9.1"
+  checksum: 10/25e64f806fef2216a969e36fd0642881025102d9854a58a3d3568a6b3f7c46a617679bd8f24a9d01404c4b1e0a4cff7031eeefcdc1d2c13b0c36f1400df6eba9
+  languageName: node
+  linkType: hard
+
+"@scalar/json-schema-validator@npm:0.1.30":
+  version: 0.1.30
+  resolution: "@scalar/json-schema-validator@npm:0.1.30"
+  dependencies:
+    "@scalar/helpers": "npm:0.21.2"
+    "@scalar/types": "npm:0.35.0"
+    ajv: "npm:^8.20.0"
+    ajv-draft-04: "npm:^1.0.0"
+    ajv-formats: "npm:^3.0.1"
+    yaml: "npm:^2.9.1"
+  checksum: 10/9638eed7e1a24b4255c2096a6a03d9a5d45e240014855903e36a67ebc41bc00104e76d5a3e2c436a4c88aef276293a365457a1376cfa7e35bccc0251bd4ddbcb
+  languageName: node
+  linkType: hard
+
+"@scalar/openapi-parser@npm:^0.29.7":
+  version: 0.29.33
+  resolution: "@scalar/openapi-parser@npm:0.29.33"
+  dependencies:
+    "@scalar/helpers": "npm:0.21.2"
+    "@scalar/json-magic": "npm:0.24.2"
+    "@scalar/openapi-types": "npm:0.9.10"
+    "@scalar/openapi-upgrader": "npm:0.5.6"
+    "@scalar/openapi-validator": "npm:0.1.31"
+    "@scalar/types": "npm:0.35.0"
+    yaml: "npm:^2.9.1"
+  checksum: 10/1f12680d12f29664f83a4a8008b0f98b6a790f42984942db30d56869276ffad10b18e9487c607f781466510f544a6940b57c92c9bf76c98d19b4afb592bb743f
+  languageName: node
+  linkType: hard
+
+"@scalar/openapi-types@npm:0.9.10":
+  version: 0.9.10
+  resolution: "@scalar/openapi-types@npm:0.9.10"
+  checksum: 10/1e2a007625b6787d5956ccc6dc56347272dff2f45b7affeed659dcf5a6c2ce9b99071f0754c0f8e4851b0a10997af92c89342a150cbad0d91c77b0f4b39fdf27
+  languageName: node
+  linkType: hard
+
+"@scalar/openapi-upgrader@npm:0.5.6":
+  version: 0.5.6
+  resolution: "@scalar/openapi-upgrader@npm:0.5.6"
+  dependencies:
+    "@scalar/helpers": "npm:0.21.2"
+    "@scalar/openapi-types": "npm:0.9.10"
+  checksum: 10/0d07eb7e383028725bdf3ca5fb75273e7ef552fb6492ea0f2ffd829edb0ec7bfee8b4562b6a8a4a2f5a406969f43d3df3e21fa7d36d6e4e7bedfa066442e041d
+  languageName: node
+  linkType: hard
+
+"@scalar/openapi-validator@npm:0.1.31":
+  version: 0.1.31
+  resolution: "@scalar/openapi-validator@npm:0.1.31"
+  dependencies:
+    "@scalar/helpers": "npm:0.21.2"
+    "@scalar/json-schema-validator": "npm:0.1.30"
+    "@scalar/types": "npm:0.35.0"
+    yaml: "npm:^2.9.1"
+  checksum: 10/bf8963228f2668d673fdd9cf045af6f67b68fa589a38bb39c1cfbe5c93268c99b922b6f8d9423a487a9f83b8e809bfe15fc151611423824a32d3d339c0292fa6
+  languageName: node
+  linkType: hard
+
+"@scalar/types@npm:0.35.0":
+  version: 0.35.0
+  resolution: "@scalar/types@npm:0.35.0"
+  dependencies:
+    "@scalar/helpers": "npm:0.21.2"
+    nanoid: "npm:^6.0.2"
+    type-fest: "npm:^5.10.0"
+    zod: "npm:^4.6.7"
+  checksum: 10/f6e56b5ddc4885e162f7d5a9112537148a7b1e81fa0a4220a3b708f041c6bab8a657be1fe0c87383f0f93f267cb15fe06bf5d3d68e7f48c483dcf14e7b013086
   languageName: node
   linkType: hard
 
@@ -2481,746 +2545,6 @@ __metadata:
   version: 0.3.0
   resolution: "@standard-schema/utils@npm:0.3.0"
   checksum: 10/7084f875d322792f2e0a5904009434c8374b9345b09ba89828b68fd56fa3c2b366d35bf340d9e8c72736ef01793c2f70d350c372ed79845dc3566c58d34b4b51
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ast@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ast@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-error": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    unraw: "npm:^3.0.0"
-  checksum: 10/77f9a36b6af5e9b00ca90be3cb7e7bb6927373493e0cd831967b14d40a1f8fdbdc314194f8951814aee3361c9b6c648b42090b8225cb7c0f21164f83593d5704
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-core@npm:^1.14.0, @swagger-api/apidom-core@npm:^1.15.0, @swagger-api/apidom-core@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-core@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-ast": "npm:^1.16.0"
-    "@swagger-api/apidom-error": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    minim: "npm:~0.23.8"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    short-unique-id: "npm:^5.3.2"
-    ts-mixer: "npm:^6.0.3"
-  checksum: 10/874d4e6512315768fb050ec11c3b70186fd1a5e5c3a9cfb8a90507865dabbfcba2f77b5eeca24be85ad44d7ec8e96788ca6ff874b0baa018f009ce85411b30eb
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-error@npm:^1.14.0, @swagger-api/apidom-error@npm:^1.15.0, @swagger-api/apidom-error@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-error@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.20.7"
-  checksum: 10/a2cd84a425b2eca046fe65f54ad8b5feb3fa0b7f6a57d9d0a777873f25f84f193d86fd3abb1244325e85fc5c2df4f2ae2297d880ed9e022a3f28b7d585a66de2
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-json-pointer@npm:^1.14.0, @swagger-api/apidom-json-pointer@npm:^1.15.0, @swagger-api/apidom-json-pointer@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-json-pointer@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-error": "npm:^1.16.0"
-    "@swaggerexpert/json-pointer": "npm:^2.10.1"
-  checksum: 10/aeaf75730a75c4a4a32a3927616faec2be70c89c640489bde845f4ef5bea8b8c86aa0cde7e19453783c5e629d32bea3f21e118147f816476a41d6867f5411869
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-a2a-1@npm:^1.15.0, @swagger-api/apidom-ns-a2a-1@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-a2a-1@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.3"
-  checksum: 10/86dc45e04d8b002a11a7939a5fa02d479a50970aedc61efba76f21ed48f886425c0b298374f702936c3b41586c1b4bb0709f2c9d8cb83933788d4ea688f474b2
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-api-design-systems@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-api-design-systems@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-error": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.3"
-  checksum: 10/3f732e2ae5b505ba691580db7c80026f9cd71214fb565fe5f7f275d7778678f766cf4311a2ed6f9e6c777e1a2704d00e55af0d41ca4f0a74860dc9c761d92742
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-arazzo-1@npm:^1.15.0, @swagger-api/apidom-ns-arazzo-1@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-arazzo-1@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.3"
-  checksum: 10/272447b317f01e87c5844ea8f890bee524d3457b52907cf48b70a1d93bb72017405f6f5bcfdd90a18c52bd1fa9afced6d0ce412b44825e8e02d5ae4b797db874
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-asyncapi-2@npm:^1.14.0, @swagger-api/apidom-ns-asyncapi-2@npm:^1.15.0, @swagger-api/apidom-ns-asyncapi-2@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-asyncapi-2@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-json-schema-draft-7": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.3"
-  checksum: 10/1054556962e9b8f5e86aa7eae30273c29363e46fb17815fc7628e851e74b8dd456f77f984b5dbebd6a0dfbd4e93a29b579ba933ab47a12670492b6eafdfe41fc
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-asyncapi-3@npm:^1.14.0, @swagger-api/apidom-ns-asyncapi-3@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-asyncapi-3@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-asyncapi-2": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.3"
-  checksum: 10/69783827bcbf652f39c3443fc14a467396e4c5f899b0d2ab6517e395772908e6a3f298701454d127af390b03b04e7d3a0f7d067fbd4522784ee587944ead4a25
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-json-schema-2019-09@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-json-schema-2019-09@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-error": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-json-schema-draft-7": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.4"
-  checksum: 10/ab66cf5944f20ad7eb898d0fd6847f1e7e6bea73436e2cb950621f921ac9558528045111b8460f20bf770c36a0b139d98284038281f42defccc363a05b28fda6
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-json-schema-2020-12@npm:^1.14.0, @swagger-api/apidom-ns-json-schema-2020-12@npm:^1.15.0, @swagger-api/apidom-ns-json-schema-2020-12@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-json-schema-2020-12@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-error": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-json-schema-2019-09": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.4"
-  checksum: 10/6f81f0adae64a45ac96e3e6a6fc41bc0e797b776128c6fcbf6bbcd2faecd542419eb4a37129b63fe447bc35d46da4ca863bf4a6e98a963cde904d79edd57b018
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-json-schema-draft-4@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-json-schema-draft-4@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-ast": "npm:^1.16.0"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.4"
-  checksum: 10/c9f45e019a97dac7ce3c6b0245c0e66283201f0eafdf82f63fdd9b663ff569f2c4ad1e6cc9b65efd0998734eb1eaae964b9c4cbcf9b3054d6d4e30ed75e67c74
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-json-schema-draft-6@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-json-schema-draft-6@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-error": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-json-schema-draft-4": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.4"
-  checksum: 10/242aa3c62d93f0895dea15d6dddf20a00b4c04490a78691df295a370110f18dafe7db4ffaa4ae2fd8607da7cf470886eaed0f5ea01c6d6253163605e882ac129
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-json-schema-draft-7@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-json-schema-draft-7@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-error": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-json-schema-draft-6": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.4"
-  checksum: 10/4ad592d264505f71bd1d35f64e3a1e2e0b63e4d37b476c21374d639d7c5644f7212a03fa49df5778702aaf0beae139df7dd9d6a8c71dec4affcc5df1800a317a
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-openapi-2@npm:^1.14.0, @swagger-api/apidom-ns-openapi-2@npm:^1.15.0, @swagger-api/apidom-ns-openapi-2@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-openapi-2@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-error": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-json-schema-draft-4": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.3"
-  checksum: 10/97298712b9c3a3cbf52da96e158e7ffc5e397920d0a107355ff4af325263cfacbf27798f578e2dcb626854dd2bfe98dae16594a27f3f17fe0973d1820b404594
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-openapi-3-0@npm:^1.15.0, @swagger-api/apidom-ns-openapi-3-0@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-openapi-3-0@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-error": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-json-schema-draft-4": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.3"
-  checksum: 10/1b05c3b7f5079ca8693239bb9d3b0f8fa00d638ec573c7d80fd37da64e65a0a30a289b7bfa6580e7f7ce325e84dcb116298a1b10d9342b96cc0881aea65c0c89
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-openapi-3-1@npm:^1.14.0, @swagger-api/apidom-ns-openapi-3-1@npm:^1.15.0, @swagger-api/apidom-ns-openapi-3-1@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-openapi-3-1@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-ast": "npm:^1.16.0"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-json-pointer": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-openapi-3-0": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.3"
-  checksum: 10/dcc0aa98dfa24d8f96bfcae319204b9395ed4c3f7bccec54e65459dc0413168d68547867060e89bc32396273c6736879ec6639a888923f5fddab41d74ca4a669
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-ns-openapi-3-2@npm:^1.14.0, @swagger-api/apidom-ns-openapi-3-2@npm:^1.15.0, @swagger-api/apidom-ns-openapi-3-2@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-ns-openapi-3-2@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-ast": "npm:^1.16.0"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-json-pointer": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-openapi-3-0": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    ts-mixer: "npm:^6.0.3"
-  checksum: 10/24ae7022477f6e91087ec5d67b945b319ee4659f5f0987daca97f687a872b42a80376d120a7de42a6522dbf209855b7bbba97fa4c34c2ea3f6f5102f41926ef5
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-a2a-json-1@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-a2a-json-1@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-a2a-1": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/96c00dd5d0689994f780195162236bc1248ed99826555542aa0ef9e68da0d26673b566fc9005fdbfda329da5c324af21d82aff6c3b5192b1abf0cea516a9552c
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-a2a-yaml-1@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-a2a-yaml-1@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-a2a-1": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/bf577c445cb89d8413871752ec3c2e883cd3e4b6d5614eac02a65ac1995f87a4392d71cb40caaefd5677ad96783cd4b86e45b02109ec9808fc4f918834d3d15c
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-api-design-systems-json@npm:^1.14.0, @swagger-api/apidom-parser-adapter-api-design-systems-json@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-api-design-systems-json@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-api-design-systems": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/52e87a83724a60210e703575630abdc3ad17155f2989d367d3a6fda858c3085c1d0834669706d878342f346c6a483bc4b3e8a20056722ed69447cb50b7427115
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-api-design-systems-yaml@npm:^1.14.0, @swagger-api/apidom-parser-adapter-api-design-systems-yaml@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-api-design-systems-yaml@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-api-design-systems": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/40230f931ad1eb3262cbd93649e8f8a29193b79498b913334449f3fe24bc9868724831c98184b65049c0cc20ee8d5e93b73bd7849c1c14c8d6b7b13d94d9d2d7
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-arazzo-json-1@npm:^1.14.0, @swagger-api/apidom-parser-adapter-arazzo-json-1@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-arazzo-json-1@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-arazzo-1": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/3d7beb556a2a9be370e9e29c9ecab8dff98edb8acf5de144a5a820caacf0672ca6f8279390ae2d1236afcd99524a2cdc9ea20eccb55d690b26545f61654f3a8b
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-arazzo-yaml-1@npm:^1.14.0, @swagger-api/apidom-parser-adapter-arazzo-yaml-1@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-arazzo-yaml-1@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-arazzo-1": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/a346540592ae32a5b289a552b30da413f3955887eb1817b17be1a3468bc4042d1e4267d7281f2afac99e3ab9f2dd956dcabad6be8ce53d63634f6a5ce4288ddd
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-asyncapi-json-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-asyncapi-json-2@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-asyncapi-json-2@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-asyncapi-2": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/22b88da0f78a930540fcf3ba40d7a57e751e4bf89143dd34ff461903b55137a39c3a27d70e0b73dba60ca4964143b8246765430bf8ec3b339feb966e198701ef
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-asyncapi-json-3@npm:^1.14.0, @swagger-api/apidom-parser-adapter-asyncapi-json-3@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-asyncapi-json-3@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-asyncapi-3": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/b8c7b848721735f89c675e79da071a8cb35a92e726c124c7a2a4676419e8f4392ebc0e0b6ae4db1dacd6672a22b640b9f5cc20cafd297a9ece4e9b287bc3ee96
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-asyncapi-yaml-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-asyncapi-yaml-2@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-asyncapi-yaml-2@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-asyncapi-2": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/be0b15ac2ee3db21e8cfc920027c97c821fca9f3c1bf6aa6e8a3efc17c986cc8afd92c5450c67ee9421b0c6e61f30f9db0935e47d93ed8f12aabb30612f19093
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-asyncapi-yaml-3@npm:^1.14.0, @swagger-api/apidom-parser-adapter-asyncapi-yaml-3@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-asyncapi-yaml-3@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-asyncapi-3": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/f8cc6e41513a1e36852e0804dd31698124fd91e9b68a7e32fca4049d21c3a1a66208fe52fddef89c3358f5ecab314a8911df81140789253e445bf68eab30a7a3
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-json-schema-json-2020-12@npm:^1.14.0, @swagger-api/apidom-parser-adapter-json-schema-json-2020-12@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-json-schema-json-2020-12@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/751525265a9a385c7a894754de8d041076169a215c259538058734dc068b3593491357323826aa49690d6743fe84cfb8f5a1b5b73253f895cd63823c68ab9646
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-json-schema-yaml-2020-12@npm:^1.14.0, @swagger-api/apidom-parser-adapter-json-schema-yaml-2020-12@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-json-schema-yaml-2020-12@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/aceb6d7443e969c0d4f3f3707c8ecd3d8a53bf709da4468abbc30ee59774e1f035970b841a0e03d48e7ef5a394aac969c88ec56e4d48776edd0912eeb90717c7
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-json@npm:^1.14.0, @swagger-api/apidom-parser-adapter-json@npm:^1.15.0, @swagger-api/apidom-parser-adapter-json@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-json@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-ast": "npm:^1.16.0"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-error": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    node-gyp: "npm:latest"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    tree-sitter: "npm:=0.21.1"
-    tree-sitter-json: "npm:=0.24.8"
-    web-tree-sitter: "npm:=0.24.5"
-  checksum: 10/f3c8c2cc23cbad3f9235805e0e7e1a7f9064e0e7749d50c441f7c7b807d8092e9fae04fb87f3fc4e5456f9410e6615b1094136ded88c0d9866bc72ca6ab688e8
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-openapi-json-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-json-2@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-json-2@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-openapi-2": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/0c2b40aa0beb807359d78a89a4023f312ab97247c86f22ac78998e12f28b1190f9d07c925cc14528201e02630f2a07f79184192cd8dd7c0d2b108b5e205ac3ca
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-openapi-json-3-0@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-json-3-0@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-json-3-0@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-openapi-3-0": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/b78f2bd55341fd387a4472dc3d1c24d4dec8dcc75eb9356f666094ff1f3f64cdc35d2849aba7dcc19f98039f187240f71198db217b5d5626b79ae41594b507d8
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-openapi-json-3-1@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-json-3-1@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-json-3-1@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/1bbb15a922f8dfb23490a7037329d28da7a5b0af78f80bd537747b81471616b16dffa43dff5e732d3de0c8cf06c20eef2e9fa1caa70428c633a2700729aadab8
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-openapi-json-3-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-json-3-2@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-json-3-2@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-openapi-3-2": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/07fc7c8b0b13415af2b1a37e2174049b3002ca37d15b274812fffa443172f946b56a776f83161734b912285cb897fe74355f7ff4ac5ad2e252f67ad3b62b5e20
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-openapi-yaml-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-yaml-2@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-yaml-2@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-openapi-2": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/4adfa201dd7946d6f68503544ed10f67c8891af89d4c1aa78a8628fc81e5bd159b4162556d2d50226d5bbf6bcf9f404e943a41df226afe8f8da90295871973f1
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-openapi-yaml-3-0@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-yaml-3-0@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-yaml-3-0@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-openapi-3-0": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/56788a5a8fadd0d5c4cf65e548925122afbf7b7b1ae2a7d4686a9c6798024049f53bcfa614db2fbf08f93f61ec60087e64ca2060ffb9722066e0ff5726238b7b
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-openapi-yaml-3-1@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-yaml-3-1@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-yaml-3-1@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/82064f94fff7d31d103506abd8d39b38c68c84461b71ab915bb77e8418e945dfab285daac79a9f0fdf3e10f281b45ed36811a966f46644038f4ebd9484fc538d
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-openapi-yaml-3-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-openapi-yaml-3-2@npm:^1.15.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-openapi-yaml-3-2@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-ns-openapi-3-2": "npm:^1.16.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.16.0"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  checksum: 10/0c3a68cbe36aad72657c0190596bbd09afda5cca5a6cd60a056558eaf690127376deb2234ff56a5f85c42ec41fc52508169003d75b00dbb4b6ae9f3b9e02b210
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-parser-adapter-yaml-1-2@npm:^1.14.0, @swagger-api/apidom-parser-adapter-yaml-1-2@npm:^1.15.0, @swagger-api/apidom-parser-adapter-yaml-1-2@npm:^1.16.0":
-  version: 1.16.0
-  resolution: "@swagger-api/apidom-parser-adapter-yaml-1-2@npm:1.16.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-ast": "npm:^1.16.0"
-    "@swagger-api/apidom-core": "npm:^1.16.0"
-    "@swagger-api/apidom-error": "npm:^1.16.0"
-    "@tree-sitter-grammars/tree-sitter-yaml": "npm:=0.7.1"
-    "@types/ramda": "npm:~0.30.0"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-    tree-sitter: "npm:=0.22.4"
-    web-tree-sitter: "npm:=0.24.5"
-  checksum: 10/bdb8b07e1e6d026e4d919deb60da3bfef94f1d711607f0c7b445a0026d4d856efa5f80103745395d91ea5e36c468f79493071bb78033928feb8daa657343587d
-  languageName: node
-  linkType: hard
-
-"@swagger-api/apidom-reference@npm:^1.14.0":
-  version: 1.15.0
-  resolution: "@swagger-api/apidom-reference@npm:1.15.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.26.10"
-    "@swagger-api/apidom-core": "npm:^1.15.0"
-    "@swagger-api/apidom-error": "npm:^1.15.0"
-    "@swagger-api/apidom-json-pointer": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-a2a-1": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-arazzo-1": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-asyncapi-2": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-2": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-3-0": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.15.0"
-    "@swagger-api/apidom-ns-openapi-3-2": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-a2a-json-1": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-a2a-yaml-1": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-api-design-systems-json": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-api-design-systems-yaml": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-arazzo-json-1": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-arazzo-yaml-1": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-asyncapi-json-2": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-asyncapi-json-3": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-asyncapi-yaml-2": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-asyncapi-yaml-3": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-json-schema-json-2020-12": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-json-schema-yaml-2020-12": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-openapi-json-2": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-openapi-json-3-0": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-openapi-json-3-1": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-openapi-json-3-2": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-2": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-3-0": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-3-1": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-3-2": "npm:^1.15.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.15.0"
-    "@types/ramda": "npm:~0.30.0"
-    axios: "npm:^1.20.0"
-    minimatch: "npm:^11.0.1"
-    ramda: "npm:~0.30.0"
-    ramda-adjunct: "npm:^5.0.0"
-  dependenciesMeta:
-    "@swagger-api/apidom-json-pointer":
-      optional: true
-    "@swagger-api/apidom-ns-a2a-1":
-      optional: true
-    "@swagger-api/apidom-ns-arazzo-1":
-      optional: true
-    "@swagger-api/apidom-ns-asyncapi-2":
-      optional: true
-    "@swagger-api/apidom-ns-json-schema-2020-12":
-      optional: true
-    "@swagger-api/apidom-ns-openapi-2":
-      optional: true
-    "@swagger-api/apidom-ns-openapi-3-0":
-      optional: true
-    "@swagger-api/apidom-ns-openapi-3-1":
-      optional: true
-    "@swagger-api/apidom-ns-openapi-3-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-a2a-json-1":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-a2a-yaml-1":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-api-design-systems-json":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-api-design-systems-yaml":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-arazzo-json-1":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-arazzo-yaml-1":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-asyncapi-json-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-asyncapi-json-3":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-asyncapi-yaml-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-asyncapi-yaml-3":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-json":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-json-schema-json-2020-12":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-json-schema-yaml-2020-12":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-json-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-json-3-0":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-json-3-1":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-json-3-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-3-0":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-3-1":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-3-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-yaml-1-2":
-      optional: true
-  checksum: 10/3f87540c02233aecf0a8e6046fdeeec530c35ac72de8876d7d08257fcb3d202f9f6feea0ec0c59143ec6ddffc0e12c4512c457533b080d6e0e5017920319ac71
-  languageName: node
-  linkType: hard
-
-"@swaggerexpert/cookie@npm:^2.0.2":
-  version: 2.2.0
-  resolution: "@swaggerexpert/cookie@npm:2.2.0"
-  dependencies:
-    apg-lite: "npm:^1.0.7"
-  checksum: 10/5c53db163bd9441009cbf184c89bb0d9695db9f33e3126421c611b1a71b34cf271e29f025d1ac17be6b2f39fb66d3bb97b96248f28e76af5e15415755c593b95
-  languageName: node
-  linkType: hard
-
-"@swaggerexpert/json-pointer@npm:^2.10.1":
-  version: 2.10.2
-  resolution: "@swaggerexpert/json-pointer@npm:2.10.2"
-  dependencies:
-    apg-lite: "npm:^1.0.4"
-  checksum: 10/3280d803804811c13c0dab27e57d362f0d6161a0e1fae6e335a227ca8e913f332a4e6ba3af7faeab70cc3d44357f9c5322d816f31b399ee6b383d9cd5abc829d
   languageName: node
   linkType: hard
 
@@ -3455,22 +2779,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tree-sitter-grammars/tree-sitter-yaml@npm:=0.7.1":
-  version: 0.7.1
-  resolution: "@tree-sitter-grammars/tree-sitter-yaml@npm:0.7.1"
-  dependencies:
-    node-addon-api: "npm:^8.3.1"
-    node-gyp: "npm:latest"
-    node-gyp-build: "npm:^4.8.4"
-  peerDependencies:
-    tree-sitter: ^0.22.4
-  peerDependenciesMeta:
-    tree-sitter:
-      optional: true
-  checksum: 10/870a1a807be7756607bec8d4c399713f94076174fdf694f035f4f6b2d7178bd6cca94a25a2b45b76ef45eb64c49d22c350fdd92acd55f2d6830a2cf771ccade3
-  languageName: node
-  linkType: hard
-
 "@ts-morph/common@npm:~0.27.0":
   version: 0.27.0
   resolution: "@ts-morph/common@npm:0.27.0"
@@ -3632,15 +2940,6 @@ __metadata:
   dependencies:
     undici-types: "npm:>=7.24.0 <7.24.7"
   checksum: 10/8accbdd15bc035db3b20bf9353dabce847a5d3dd1f3976c25e67907f4fd287b00b8163f661fe48cd6d644e30a11e1dffd67e2742233209c7b7cbc500d14d394c
-  languageName: node
-  linkType: hard
-
-"@types/ramda@npm:~0.30.0":
-  version: 0.30.2
-  resolution: "@types/ramda@npm:0.30.2"
-  dependencies:
-    types-ramda: "npm:^0.30.1"
-  checksum: 10/528e62da967adb38b7b6be3314ee11009f4e7312e4fbb9670f4556bb2f640754f08ae68ede87822ae255aba747e67296f40b37d53bfb427c58ab82f5b7a4989e
   languageName: node
   linkType: hard
 
@@ -3969,12 +3268,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"agent-base@npm:6":
-  version: 6.0.2
-  resolution: "agent-base@npm:6.0.2"
-  dependencies:
-    debug: "npm:4"
-  checksum: 10/21fb903e0917e5cb16591b4d0ef6a028a54b83ac30cd1fca58dece3d4e0990512a8723f9f83130d88a41e2af8b1f7be1386fda3ea2d181bb1a62155e75e95e23
+"ajv-draft-04@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "ajv-draft-04@npm:1.0.0"
+  peerDependencies:
+    ajv: ^8.5.0
+  peerDependenciesMeta:
+    ajv:
+      optional: true
+  checksum: 10/3f11fa0e7f7359bef6608657f02ab78e9cc62b1fb7bdd860db0d00351b3863a1189c1a23b72466d2d82726cab4eb20725c76f5e7c134a89865e2bfd0e6828137
   languageName: node
   linkType: hard
 
@@ -3992,6 +3294,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ajv-formats@npm:^3.0.1":
+  version: 3.0.1
+  resolution: "ajv-formats@npm:3.0.1"
+  dependencies:
+    ajv: "npm:^8.0.0"
+  peerDependencies:
+    ajv: ^8.0.0
+  peerDependenciesMeta:
+    ajv:
+      optional: true
+  checksum: 10/5679b9f9ced9d0213a202a37f3aa91efcffe59a6de1a6e3da5c873344d3c161820a1f11cc29899661fee36271fd2895dd3851b6461c902a752ad661d1c1e8722
+  languageName: node
+  linkType: hard
+
 "ajv@npm:^6.14.0":
   version: 6.15.0
   resolution: "ajv@npm:6.15.0"
@@ -4004,7 +3320,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ajv@npm:^8.0.0, ajv@npm:^8.6.3":
+"ajv@npm:^8.0.0, ajv@npm:^8.20.0, ajv@npm:^8.6.3":
   version: 8.20.0
   resolution: "ajv@npm:8.20.0"
   dependencies:
@@ -4044,20 +3360,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"apg-lite@npm:^1.0.4, apg-lite@npm:^1.0.5, apg-lite@npm:^1.0.7":
-  version: 1.0.8
-  resolution: "apg-lite@npm:1.0.8"
-  checksum: 10/aebf8433cc285a87296aa1e5d84dd729613e8c1f23f699fcf4b2e9599d608d5105a1da3e57bcfc9f87d466c84adad297cd809a077d370fe939b9350298b58ba4
-  languageName: node
-  linkType: hard
-
-"argparse@npm:^2.0.1":
-  version: 2.0.1
-  resolution: "argparse@npm:2.0.1"
-  checksum: 10/18640244e641a417ec75a9bd38b0b2b6b95af5199aa241b131d4b2fb206f334d7ecc600bd194861610a5579084978bfcbb02baa399dbe442d56d0ae5e60dbaef
-  languageName: node
-  linkType: hard
-
 "aria-query@npm:5.3.0":
   version: 5.3.0
   resolution: "aria-query@npm:5.3.0"
@@ -4083,27 +3385,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"async-function@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "async-function@npm:1.0.0"
-  checksum: 10/1a09379937d846f0ce7614e75071c12826945d4e417db634156bf0e4673c495989302f52186dfa9767a1d9181794554717badd193ca2bbab046ef1da741d8efd
-  languageName: node
-  linkType: hard
-
-"async-generator-function@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "async-generator-function@npm:1.0.0"
-  checksum: 10/3d49e7acbeee9e84537f4cb0e0f91893df8eba976759875ae8ee9e3d3c82f6ecdebdb347c2fad9926b92596d93cdfc78ecc988bcdf407e40433e8e8e6fe5d78e
-  languageName: node
-  linkType: hard
-
-"asynckit@npm:^0.4.0":
-  version: 0.4.0
-  resolution: "asynckit@npm:0.4.0"
-  checksum: 10/3ce727cbc78f69d6a4722517a58ee926c8c21083633b1d3fdf66fd688f6c127a53a592141bd4866f9b63240a86e9d8e974b13919450bd17fa33c2d22c4558ad8
-  languageName: node
-  linkType: hard
-
 "atomically@npm:^1.7.0":
   version: 1.7.0
   resolution: "atomically@npm:1.7.0"
@@ -4111,35 +3392,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios@npm:^1.20.0":
-  version: 1.22.0
-  resolution: "axios@npm:1.22.0"
-  dependencies:
-    follow-redirects: "npm:^1.16.2"
-    form-data: "npm:^4.0.6"
-    https-proxy-agent: "npm:^5.0.1"
-  checksum: 10/c846a0246114ee16f2c118e744fbfb4392023f9d9d8a22005ccc8bddfeb5fe319c3f26d42b6f10cd4a91d1eb74e6daa22ecedd1e972b59ffc2e1173a96250c6e
-  languageName: node
-  linkType: hard
-
 "balanced-match@npm:^4.0.2":
   version: 4.0.4
   resolution: "balanced-match@npm:4.0.4"
   checksum: 10/fb07bb66a0959c2843fc055838047e2a95ccebb837c519614afb067ebfdf2fa967ca8d712c35ced07f2cd26fc6f07964230b094891315ad74f11eba3d53178a0
-  languageName: node
-  linkType: hard
-
-"base64-arraybuffer@npm:^1.0.2":
-  version: 1.0.2
-  resolution: "base64-arraybuffer@npm:1.0.2"
-  checksum: 10/15e6400d2d028bf18be4ed97702b11418f8f8779fb8c743251c863b726638d52f69571d4cc1843224da7838abef0949c670bde46936663c45ad078e89fee5c62
-  languageName: node
-  linkType: hard
-
-"base64-js@npm:^1.3.1":
-  version: 1.5.1
-  resolution: "base64-js@npm:1.5.1"
-  checksum: 10/669632eb3745404c2f822a18fc3a0122d2f9a7a13f7fb8b5823ee19d1d2ff9ee5b52c53367176ea4ad093c332fd5ab4bd0ebae5a8e27917a4105a4cfc86b1005
   languageName: node
   linkType: hard
 
@@ -4194,16 +3450,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"buffer@npm:^6.0.3":
-  version: 6.0.3
-  resolution: "buffer@npm:6.0.3"
-  dependencies:
-    base64-js: "npm:^1.3.1"
-    ieee754: "npm:^1.2.1"
-  checksum: 10/b6bc68237ebf29bdacae48ce60e5e28fc53ae886301f2ad9496618efac49427ed79096750033e7eab1897a4f26ae374ace49106a5758f38fb70c78c9fda2c3b1
-  languageName: node
-  linkType: hard
-
 "bundle-name@npm:^4.1.0":
   version: 4.1.1
   resolution: "bundle-name@npm:4.1.1"
@@ -4223,16 +3469,6 @@ __metadata:
     keyv: "npm:^5.6.0"
     qified: "npm:^0.10.1"
   checksum: 10/216a896e17dfa9c598a69e2fff31216126e94286f6c0ceb1bfab1d34e6c1a8791e8dc34dbd28660ec72a84f1d370c3733a9fc481e00a5512fd4e0cfc35775db6
-  languageName: node
-  linkType: hard
-
-"call-bind-apply-helpers@npm:^1.0.1, call-bind-apply-helpers@npm:^1.0.2":
-  version: 1.0.2
-  resolution: "call-bind-apply-helpers@npm:1.0.2"
-  dependencies:
-    es-errors: "npm:^1.3.0"
-    function-bind: "npm:^1.1.2"
-  checksum: 10/00482c1f6aa7cfb30fb1dbeb13873edf81cfac7c29ed67a5957d60635a56b2a4a480f1016ddbdb3395cc37900d46037fb965043a51c5c789ffeab4fc535d18b5
   languageName: node
   linkType: hard
 
@@ -4327,15 +3563,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"combined-stream@npm:^1.0.8":
-  version: 1.0.8
-  resolution: "combined-stream@npm:1.0.8"
-  dependencies:
-    delayed-stream: "npm:~1.0.0"
-  checksum: 10/2e969e637d05d09fa50b02d74c83a1186f6914aae89e6653b62595cc75a221464f884f55f231b8f4df7a49537fba60bdc0427acd2bf324c09a1dbb84837e36e4
-  languageName: node
-  linkType: hard
-
 "commander@npm:^11.1.0":
   version: 11.1.0
   resolution: "commander@npm:11.1.0"
@@ -4379,13 +3606,6 @@ __metadata:
   version: 1.1.1
   resolution: "cookie@npm:1.1.1"
   checksum: 10/85538153054791155cf4d38d2e807e3b9382d71bf71d92fc46fca348515ea574049d0d9ef8eb84d2d54a681ad1d7a7316b1989b901dace50a6c0f4c3858dbdb2
-  languageName: node
-  linkType: hard
-
-"core-js-pure@npm:^3.48.0":
-  version: 3.51.0
-  resolution: "core-js-pure@npm:3.51.0"
-  checksum: 10/d71941be75d9dc905ac9b5dc27ee59e7167b30b24c5f534485cec11ce1fbaabd0d3b288a4214433a6eff123a35b7b17e310bad70061d62aa0cba57a9c57ac7a7
   languageName: node
   linkType: hard
 
@@ -4536,7 +3756,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"debug@npm:4, debug@npm:^4.1.0, debug@npm:^4.3.1, debug@npm:^4.3.2, debug@npm:^4.4.3":
+"debug@npm:^4.1.0, debug@npm:^4.3.1, debug@npm:^4.3.2, debug@npm:^4.4.3":
   version: 4.4.3
   resolution: "debug@npm:4.4.3"
   dependencies:
@@ -4581,7 +3801,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"deepmerge@npm:^4.3.1, deepmerge@npm:~4.3.0":
+"deepmerge@npm:^4.3.1":
   version: 4.3.1
   resolution: "deepmerge@npm:4.3.1"
   checksum: 10/058d9e1b0ff1a154468bf3837aea436abcfea1ba1d165ddaaf48ca93765fdd01a30d33c36173da8fbbed951dd0a267602bc782fe288b0fc4b7e1e7091afc4529
@@ -4616,13 +3836,6 @@ __metadata:
   version: 3.0.0
   resolution: "define-lazy-prop@npm:3.0.0"
   checksum: 10/f28421cf9ee86eecaf5f3b8fe875f13d7009c2625e97645bfff7a2a49aca678270b86c39f9c32939e5ca7ab96b551377ed4139558c795e076774287ad3af1aa4
-  languageName: node
-  linkType: hard
-
-"delayed-stream@npm:~1.0.0":
-  version: 1.0.0
-  resolution: "delayed-stream@npm:1.0.0"
-  checksum: 10/46fe6e83e2cb1d85ba50bd52803c68be9bd953282fa7096f51fc29edd5d67ff84ff753c51966061e5ba7cb5e47ef6d36a91924eddb7f3f3483b1c560f77a0020
   languageName: node
   linkType: hard
 
@@ -4674,24 +3887,6 @@ __metadata:
   version: 17.4.2
   resolution: "dotenv@npm:17.4.2"
   checksum: 10/ca1b6f54d58e39914901e1518958e86083aca8deb5aa2e7f2a51acd53291d97852479b0ab26ed949b6a45a0e9adcc7b0d1c3c72375e8ea670f7005e341c6daba
-  languageName: node
-  linkType: hard
-
-"drange@npm:^1.0.2":
-  version: 1.1.1
-  resolution: "drange@npm:1.1.1"
-  checksum: 10/7e6ed639f9ab4d826e79717e2b0685a7ab02ecd39dac6483305dcc43ea2a27dc78b538e10adaba35c086efab216ef1f53f22bc402abfd0d29454b1c5f48fecd1
-  languageName: node
-  linkType: hard
-
-"dunder-proto@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "dunder-proto@npm:1.0.1"
-  dependencies:
-    call-bind-apply-helpers: "npm:^1.0.1"
-    es-errors: "npm:^1.3.0"
-    gopd: "npm:^1.2.0"
-  checksum: 10/5add88a3d68d42d6e6130a0cac450b7c2edbe73364bbd2fc334564418569bea97c6943a8fcd70e27130bf32afc236f30982fc4905039b703f23e9e0433c29934
   languageName: node
   linkType: hard
 
@@ -4771,45 +3966,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"es-define-property@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "es-define-property@npm:1.0.1"
-  checksum: 10/f8dc9e660d90919f11084db0a893128f3592b781ce967e4fccfb8f3106cb83e400a4032c559184ec52ee1dbd4b01e7776c7cd0b3327b1961b1a4a7008920fe78
-  languageName: node
-  linkType: hard
-
-"es-errors@npm:^1.3.0":
-  version: 1.3.0
-  resolution: "es-errors@npm:1.3.0"
-  checksum: 10/96e65d640156f91b707517e8cdc454dd7d47c32833aa3e85d79f24f9eb7ea85f39b63e36216ef0114996581969b59fe609a94e30316b08f5f4df1d44134cf8d5
-  languageName: node
-  linkType: hard
-
 "es-module-lexer@npm:^2.0.0":
   version: 2.3.2
   resolution: "es-module-lexer@npm:2.3.2"
   checksum: 10/065246d6e2b2dfea3287650b5800a30326771e0d9d238570e81371d7ae8d53db239bccb2166e272926bba44917da7c66dd7407a5214d17b0af5269005b1fec52
-  languageName: node
-  linkType: hard
-
-"es-object-atoms@npm:^1.0.0, es-object-atoms@npm:^1.1.1":
-  version: 1.1.2
-  resolution: "es-object-atoms@npm:1.1.2"
-  dependencies:
-    es-errors: "npm:^1.3.0"
-  checksum: 10/70041de72ab8996df74c17775cdedb8a0c36eb09a4111921d974f7d018af963023bb035a328b5772c2851daa40fb49f52313be0418763a975cb42cb6fe723255
-  languageName: node
-  linkType: hard
-
-"es-set-tostringtag@npm:^2.1.0":
-  version: 2.1.0
-  resolution: "es-set-tostringtag@npm:2.1.0"
-  dependencies:
-    es-errors: "npm:^1.3.0"
-    get-intrinsic: "npm:^1.2.6"
-    has-tostringtag: "npm:^1.0.2"
-    hasown: "npm:^2.0.2"
-  checksum: 10/86814bf8afbcd8966653f731415888019d4bc4aca6b6c354132a7a75bb87566751e320369654a101d23a91c87a85c79b178bcf40332839bd347aff437c4fb65f
   languageName: node
   linkType: hard
 
@@ -5072,13 +4232,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fast-json-patch@npm:^3.0.0-1":
-  version: 3.1.2
-  resolution: "fast-json-patch@npm:3.1.2"
-  checksum: 10/cde213746a3a306e1b775f87a65c5f3fa26a8ed4f8da99ac6d9dd76abe418328c07661118d9bf4bf9e9f2a19a49aa0ec5f08cc352402400e30ed27a5733836b2
-  languageName: node
-  linkType: hard
-
 "fast-json-stable-stringify@npm:^2.0.0":
   version: 2.1.0
   resolution: "fast-json-stable-stringify@npm:2.1.0"
@@ -5185,29 +4338,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"follow-redirects@npm:^1.16.2":
-  version: 1.16.3
-  resolution: "follow-redirects@npm:1.16.3"
-  peerDependenciesMeta:
-    debug:
-      optional: true
-  checksum: 10/ac3b15f7d18c26be8b38fb314d271b8def49f710388eea76079721792ef1b828fdb6696cacc92962f54bcd2462479fdcf33497502dc20ed0a5a8be1afb092215
-  languageName: node
-  linkType: hard
-
-"form-data@npm:^4.0.6":
-  version: 4.0.6
-  resolution: "form-data@npm:4.0.6"
-  dependencies:
-    asynckit: "npm:^0.4.0"
-    combined-stream: "npm:^1.0.8"
-    es-set-tostringtag: "npm:^2.1.0"
-    hasown: "npm:^2.0.4"
-    mime-types: "npm:^2.1.35"
-  checksum: 10/de6614c8537c92fa5fa3ee7e827758f98f5a9c033f348b7de81855ef36e5cb867e75d9f405d9483ab8d724a4a20d4e79926a299fa8dbba38f530eb659f0884e4
-  languageName: node
-  linkType: hard
-
 "framer-motion@npm:13.5.1":
   version: 13.5.1
   resolution: "framer-motion@npm:13.5.1"
@@ -5257,24 +4387,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"function-bind@npm:^1.1.2":
-  version: 1.1.2
-  resolution: "function-bind@npm:1.1.2"
-  checksum: 10/185e20d20f10c8d661d59aac0f3b63b31132d492e1b11fcc2a93cb2c47257ebaee7407c38513efd2b35cafdf972d9beb2ea4593c1e0f3bf8f2744836928d7454
-  languageName: node
-  linkType: hard
-
 "fuzzysort@npm:^3.1.0":
   version: 3.1.0
   resolution: "fuzzysort@npm:3.1.0"
   checksum: 10/6220e62ff00c0855c7e8d38714ed5ba9641e14ca2e2b793229965d7b6d03a14783bf04ecc169033a4429898ccb28b3c77e45ac73abd6d4647920705832b0cb71
-  languageName: node
-  linkType: hard
-
-"generator-function@npm:^2.0.0":
-  version: 2.0.1
-  resolution: "generator-function@npm:2.0.1"
-  checksum: 10/eb7e7eb896c5433f3d40982b2ccacdb3dd990dd3499f14040e002b5d54572476513be8a2e6f9609f6e41ab29f2c4469307611ddbfc37ff4e46b765c326663805
   languageName: node
   linkType: hard
 
@@ -5292,27 +4408,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"get-intrinsic@npm:^1.2.6":
-  version: 1.3.1
-  resolution: "get-intrinsic@npm:1.3.1"
-  dependencies:
-    async-function: "npm:^1.0.0"
-    async-generator-function: "npm:^1.0.0"
-    call-bind-apply-helpers: "npm:^1.0.2"
-    es-define-property: "npm:^1.0.1"
-    es-errors: "npm:^1.3.0"
-    es-object-atoms: "npm:^1.1.1"
-    function-bind: "npm:^1.1.2"
-    generator-function: "npm:^2.0.0"
-    get-proto: "npm:^1.0.1"
-    gopd: "npm:^1.2.0"
-    has-symbols: "npm:^1.1.0"
-    hasown: "npm:^2.0.2"
-    math-intrinsics: "npm:^1.1.0"
-  checksum: 10/bb579dda84caa4a3a41611bdd483dade7f00f246f2a7992eb143c5861155290df3fdb48a8406efa3dfb0b434e2c8fafa4eebd469e409d0439247f85fc3fa2cc1
-  languageName: node
-  linkType: hard
-
 "get-nonce@npm:^1.0.0":
   version: 1.0.1
   resolution: "get-nonce@npm:1.0.1"
@@ -5324,16 +4419,6 @@ __metadata:
   version: 1.0.0
   resolution: "get-own-enumerable-keys@npm:1.0.0"
   checksum: 10/729a04c0c64264e784a61d90ece827725f1cbe98f6c42dfd49d45337654d73cddec23da1fd745646c4150f0969cb898736566c242ac3fa3eef9486b1441c830f
-  languageName: node
-  linkType: hard
-
-"get-proto@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "get-proto@npm:1.0.1"
-  dependencies:
-    dunder-proto: "npm:^1.0.1"
-    es-object-atoms: "npm:^1.0.0"
-  checksum: 10/4fc96afdb58ced9a67558698b91433e6b037aaa6f1493af77498d7c85b141382cf223c0e5946f334fb328ee85dfe6edd06d218eaf09556f4bc4ec6005d7f5f7b
   languageName: node
   linkType: hard
 
@@ -5351,6 +4436,13 @@ __metadata:
     "@sec-ant/readable-stream": "npm:^0.4.1"
     is-stream: "npm:^4.0.1"
   checksum: 10/ce56e6db6bcd29ca9027b0546af035c3e93dcd154ca456b54c298901eb0e5b2ce799c5d727341a100c99e14c523f267f1205f46f153f7b75b1f4da6d98a21c5e
+  languageName: node
+  linkType: hard
+
+"github-slugger@npm:^2.0.0":
+  version: 2.0.0
+  resolution: "github-slugger@npm:2.0.0"
+  checksum: 10/2fb15d78262eeba1e68671f048c62d05ed21e51281cccc7b1c9e8e089e8510b3037fb648b8ba27290e60534df2cb251312a1e7e813204495df621220192fd600
   languageName: node
   linkType: hard
 
@@ -5379,33 +4471,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"gopd@npm:^1.2.0":
-  version: 1.2.0
-  resolution: "gopd@npm:1.2.0"
-  checksum: 10/94e296d69f92dc1c0768fcfeecfb3855582ab59a7c75e969d5f96ce50c3d201fd86d5a2857c22565764d5bb8a816c7b1e58f133ec318cd56274da36c5e3fb1a1
-  languageName: node
-  linkType: hard
-
 "graceful-fs@npm:^4.1.6, graceful-fs@npm:^4.2.0, graceful-fs@npm:^4.2.4, graceful-fs@npm:^4.2.6":
   version: 4.2.12
   resolution: "graceful-fs@npm:4.2.12"
   checksum: 10/80fdd8384a2bbc94cc32dca8b7fdf011c6bc11bb96c296c8329a3c3515010956921c5080c4bd2f1a1becdf7655e5fcc691afc63ebb0c1d3da5d6afe4a17d471f
-  languageName: node
-  linkType: hard
-
-"has-symbols@npm:^1.0.3, has-symbols@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "has-symbols@npm:1.1.0"
-  checksum: 10/959385c98696ebbca51e7534e0dc723ada325efa3475350951363cce216d27373e0259b63edb599f72eb94d6cde8577b4b2375f080b303947e560f85692834fa
-  languageName: node
-  linkType: hard
-
-"has-tostringtag@npm:^1.0.2":
-  version: 1.0.2
-  resolution: "has-tostringtag@npm:1.0.2"
-  dependencies:
-    has-symbols: "npm:^1.0.3"
-  checksum: 10/c74c5f5ceee3c8a5b8bc37719840dc3749f5b0306d818974141dda2471a1a2ca6c8e46b9d6ac222c5345df7a901c9b6f350b1e6d62763fec877e26609a401bfe
   languageName: node
   linkType: hard
 
@@ -5415,15 +4484,6 @@ __metadata:
   dependencies:
     hookified: "npm:^1.15.0"
   checksum: 10/34eebad3e4d4041ae5c2457f129169b7be8d067fce4717ec6b903017e82b420263808a4d89f15cc77fa21822ae36d16841dc06d945392b6833b49082d3653e82
-  languageName: node
-  linkType: hard
-
-"hasown@npm:^2.0.2, hasown@npm:^2.0.4":
-  version: 2.0.4
-  resolution: "hasown@npm:2.0.4"
-  dependencies:
-    function-bind: "npm:^1.1.2"
-  checksum: 10/13823863ae48161068b4c51606a3128451c66f14545a5169d667fe9fca168dcd38c27570c7a299e32ef844b8da3d55def7fe88602f8970d4311fb543ee88001a
   languageName: node
   linkType: hard
 
@@ -5466,16 +4526,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"https-proxy-agent@npm:^5.0.1":
-  version: 5.0.1
-  resolution: "https-proxy-agent@npm:5.0.1"
-  dependencies:
-    agent-base: "npm:6"
-    debug: "npm:4"
-  checksum: 10/f0dce7bdcac5e8eaa0be3c7368bb8836ed010fb5b6349ffb412b172a203efe8f807d9a6681319105ea1b6901e1972c7b5ea899672a7b9aad58309f766dcbe0df
-  languageName: node
-  linkType: hard
-
 "human-signals@npm:^2.1.0":
   version: 2.1.0
   resolution: "human-signals@npm:2.1.0"
@@ -5487,13 +4537,6 @@ __metadata:
   version: 8.0.1
   resolution: "human-signals@npm:8.0.1"
   checksum: 10/903389a018b16f330c5e0f6e8b76d592c79552152ea892f249e5290e71c790f5722dc9b740fedd4bdef30566754a69012aaed97a6a528da0d417fad990a6f515
-  languageName: node
-  linkType: hard
-
-"ieee754@npm:^1.2.1":
-  version: 1.2.1
-  resolution: "ieee754@npm:1.2.1"
-  checksum: 10/d9f2557a59036f16c282aaeb107832dc957a93d73397d89bbad4eb1130560560eb695060145e8e6b3b498b15ab95510226649a0b8f52ae06583575419fe10fc4
   languageName: node
   linkType: hard
 
@@ -5730,17 +4773,6 @@ __metadata:
   version: 4.0.0
   resolution: "js-tokens@npm:4.0.0"
   checksum: 10/af37d0d913fb56aec6dc0074c163cc71cd23c0b8aad5c2350747b6721d37ba118af35abdd8b33c47ec2800de07dedb16a527ca9c530ee004093e04958bd0cbf2
-  languageName: node
-  linkType: hard
-
-"js-yaml@npm:^4.3.2":
-  version: 4.3.2
-  resolution: "js-yaml@npm:4.3.2"
-  dependencies:
-    argparse: "npm:^2.0.1"
-  bin:
-    js-yaml: bin/js-yaml.js
-  checksum: 10/05c44b9c73e4901d92703b155e76518df64bf01ac62e4c036b47de4b391e19b72e32656e8954d51b436307f08cc9d0c0d4ec617d061cf2f65fffee9f3114bee7
   languageName: node
   linkType: hard
 
@@ -6039,13 +5071,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash@npm:^4.15.0":
-  version: 4.18.1
-  resolution: "lodash@npm:4.18.1"
-  checksum: 10/306fea53dfd39dad1f03d45ba654a2405aebd35797b673077f401edb7df2543623dc44b9effbb98f69b32152295fff725a4cec99c684098947430600c6af0c3f
-  languageName: node
-  linkType: hard
-
 "log-symbols@npm:^6.0.0":
   version: 6.0.0
   resolution: "log-symbols@npm:6.0.0"
@@ -6112,19 +5137,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"marked@npm:4.3.0":
-  version: 4.3.0
-  resolution: "marked@npm:4.3.0"
+"marked@npm:15.0.6":
+  version: 15.0.6
+  resolution: "marked@npm:15.0.6"
   bin:
     marked: bin/marked.js
-  checksum: 10/c830bb4cb3705b754ca342b656e8a582d7428706b2678c898b856f6030c134ce2d1e19136efa3e6a1841f7330efbd24963d6bdeddc57d2938e906250f99895d0
-  languageName: node
-  linkType: hard
-
-"math-intrinsics@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "math-intrinsics@npm:1.1.0"
-  checksum: 10/11df2eda46d092a6035479632e1ec865b8134bdfc4bd9e571a656f4191525404f13a283a515938c3a8de934dbfd9c09674d9da9fa831e6eb7e22b50b197d2edd
+  checksum: 10/81c6949655fa6bf0478ab73896cc4be8b7f8b5b755aa1fbfc7cbe3f936cda201dd94dddd09e842e57fffc099c72bef5fe49ec0fa5d7560ee81cc5240860094ce
   languageName: node
   linkType: hard
 
@@ -6149,6 +5167,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"microlighter@npm:^2.2.0":
+  version: 2.2.0
+  resolution: "microlighter@npm:2.2.0"
+  checksum: 10/647b5b670a1332e9fc1c8a9923d94f2d6324e04f1bf8f3a15a09435891557adaef6fac3d34ce80bb10f1a155ef1143bf97b9c66f7112d6cddc45628c396a5e8e
+  languageName: node
+  linkType: hard
+
 "micromatch@npm:^4.0.8":
   version: 4.0.8
   resolution: "micromatch@npm:4.0.8"
@@ -6156,22 +5181,6 @@ __metadata:
     braces: "npm:^3.0.3"
     picomatch: "npm:^2.3.1"
   checksum: 10/6bf2a01672e7965eb9941d1f02044fad2bd12486b5553dc1116ff24c09a8723157601dc992e74c911d896175918448762df3b3fd0a6b61037dd1a9766ddfbf58
-  languageName: node
-  linkType: hard
-
-"mime-db@npm:1.52.0":
-  version: 1.52.0
-  resolution: "mime-db@npm:1.52.0"
-  checksum: 10/54bb60bf39e6f8689f6622784e668a3d7f8bed6b0d886f5c3c446cb3284be28b30bf707ed05d0fe44a036f8469976b2629bbea182684977b084de9da274694d7
-  languageName: node
-  linkType: hard
-
-"mime-types@npm:^2.1.35":
-  version: 2.1.35
-  resolution: "mime-types@npm:2.1.35"
-  dependencies:
-    mime-db: "npm:1.52.0"
-  checksum: 10/89aa9651b67644035de2784a6e665fc685d79aba61857e02b9c8758da874a754aed4a9aced9265f5ed1171fd934331e5516b84a7f0218031b6fa0270eca1e51a
   languageName: node
   linkType: hard
 
@@ -6196,15 +5205,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minim@npm:~0.23.8":
-  version: 0.23.8
-  resolution: "minim@npm:0.23.8"
-  dependencies:
-    lodash: "npm:^4.15.0"
-  checksum: 10/8680398f52bb77127db25fab5c4406e3199e84d8f7ef6fa353c6d74fdebb0ba42b445400f017197a73feea2beb4fb5d19858f4d4ba7b3f0ef3e379367c2b313e
-  languageName: node
-  linkType: hard
-
 "minimatch@npm:^10.0.1, minimatch@npm:^10.2.2, minimatch@npm:^10.2.6":
   version: 10.2.6
   resolution: "minimatch@npm:10.2.6"
@@ -6214,7 +5214,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^11.0.1, minimatch@npm:^11.0.5":
+"minimatch@npm:^11.0.5":
   version: 11.0.10
   resolution: "minimatch@npm:11.0.10"
   dependencies:
@@ -6297,6 +5297,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"nanoid@npm:^6.0.2":
+  version: 6.0.2
+  resolution: "nanoid@npm:6.0.2"
+  bin:
+    nanoid: bin/nanoid.js
+  checksum: 10/c555e99171c0988195d71ba22a7acd96f18c767b4a1db5c2a3d75ebf9c302a269fcda3c22e2d6022f3e5a345dcf7188a36f88c6d5fffc2828c68a1b7f9996daf
+  languageName: node
+  linkType: hard
+
 "napi-windows-process-start-time@npm:^0.1.0":
   version: 0.1.0
   resolution: "napi-windows-process-start-time@npm:0.1.0"
@@ -6311,13 +5320,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"neotraverse@npm:=1.0.1":
-  version: 1.0.1
-  resolution: "neotraverse@npm:1.0.1"
-  checksum: 10/1c0c0746fff72894e31b5f2685c9890bd311b4064fe4be18cfd04b15987bdfbfe72e10ddc0ac4a6732d532874b6eb999ddb99099a83afc128a69ac54d691b3ac
-  languageName: node
-  linkType: hard
-
 "next-themes@npm:^0.4.6":
   version: 0.4.6
   resolution: "next-themes@npm:0.4.6"
@@ -6325,33 +5327,6 @@ __metadata:
     react: ^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc
     react-dom: ^16.8 || ^17 || ^18 || ^19 || ^19.0.0-rc
   checksum: 10/48540e77a8f1967fa27338e91037df296f84d8979ba3003f71eed8d9a2f4f29b3cc6797d27b501547fd39cf33611a2accb432eec92ad8a457abe1a142cc5a02e
-  languageName: node
-  linkType: hard
-
-"node-abort-controller@npm:^3.1.1":
-  version: 3.1.1
-  resolution: "node-abort-controller@npm:3.1.1"
-  checksum: 10/0a2cdb7ec0aeaf3cb31e1ca0e192f5add48f1c5c9c9ed822129f9dddbd9432f69b7425982f94ce803c56a2104884530aa67cd57696e5774b2e5b8ec2f58de042
-  languageName: node
-  linkType: hard
-
-"node-addon-api@npm:^8.0.0, node-addon-api@npm:^8.2.2, node-addon-api@npm:^8.3.0, node-addon-api@npm:^8.3.1":
-  version: 8.9.2
-  resolution: "node-addon-api@npm:8.9.2"
-  dependencies:
-    node-gyp: "npm:latest"
-  checksum: 10/5354f9b53631d99a952408112d795f36782fd41c0ac073bd91814805fe931b619c743689d0cedcc310c0ae8392fc9b104b2852d28cce294236407ca57d01743e
-  languageName: node
-  linkType: hard
-
-"node-gyp-build@npm:^4.8.0, node-gyp-build@npm:^4.8.2, node-gyp-build@npm:^4.8.4":
-  version: 4.8.4
-  resolution: "node-gyp-build@npm:4.8.4"
-  bin:
-    node-gyp-build: bin.js
-    node-gyp-build-optional: optional.js
-    node-gyp-build-test: build-test.js
-  checksum: 10/6a7d62289d1afc419fc8fc9bd00aa4e554369e50ca0acbc215cb91446148b75ff7e2a3b53c2c5b2c09a39d416d69f3d3237937860373104b5fe429bf30ad9ac5
   languageName: node
   linkType: hard
 
@@ -6466,24 +5441,6 @@ __metadata:
     is-docker: "npm:^2.1.1"
     is-wsl: "npm:^2.2.0"
   checksum: 10/acd81a1d19879c818acb3af2d2e8e9d81d17b5367561e623248133deb7dd3aefaed527531df2677d3e6aaf0199f84df57b6b2262babff8bf46ea0029aac536c9
-  languageName: node
-  linkType: hard
-
-"openapi-path-templating@npm:^2.2.1":
-  version: 2.3.0
-  resolution: "openapi-path-templating@npm:2.3.0"
-  dependencies:
-    apg-lite: "npm:^1.0.5"
-  checksum: 10/f414f8d1c615a0f5e90e591d28dc5c5c8843060946d6b145dbb672eb86ca128c7db10c479b7fe8bf98c60a2833c2e144f094998345f6fde22f3159a53a956fb8
-  languageName: node
-  linkType: hard
-
-"openapi-server-url-templating@npm:^1.3.0":
-  version: 1.3.0
-  resolution: "openapi-server-url-templating@npm:1.3.0"
-  dependencies:
-    apg-lite: "npm:^1.0.4"
-  checksum: 10/4a98f67cedc0958d3a30cc6db91f35970b0aeae113d0403639adbe3f5e123ff02abebc0468c10639bd0d6db165a9bb0f21c4e367836e984c2345a5a4213620a9
   languageName: node
   linkType: hard
 
@@ -6770,13 +5727,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prismjs@npm:^1.29.0":
-  version: 1.30.0
-  resolution: "prismjs@npm:1.30.0"
-  checksum: 10/6b48a2439a82e5c6882f48ebc1564c3890e16463ba17ac10c3ad4f62d98dea5b5c915b172b63b83023a70ad4f5d7be3e8a60304420db34a161fae69dd4e3e2da
-  languageName: node
-  linkType: hard
-
 "proc-log@npm:^7.0.0":
   version: 7.0.0
   resolution: "proc-log@npm:7.0.0"
@@ -6817,45 +5767,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ramda-adjunct@npm:^5.0.0, ramda-adjunct@npm:^5.1.0":
-  version: 5.1.0
-  resolution: "ramda-adjunct@npm:5.1.0"
-  peerDependencies:
-    ramda: ">= 0.30.0"
-  checksum: 10/71abdb121ba127f9306306a85d1f1c5854d6932139d90680300cdd7b6e912996e0b24460f7227c6b2be1f7d5f8204814bc62930a11a1421922ac03be51120e7a
-  languageName: node
-  linkType: hard
-
-"ramda@npm:^0.30.1, ramda@npm:~0.30.0":
-  version: 0.30.1
-  resolution: "ramda@npm:0.30.1"
-  checksum: 10/f3e1a7bc11f3a113edb3bb4764c2c22088c5896594934c01cf1980184d00f1d5a7af82761a3389419e2d51542ad2121ff44e718f40792d167e2846bba79a4c6d
-  languageName: node
-  linkType: hard
-
-"randexp@npm:^0.5.3":
-  version: 0.5.3
-  resolution: "randexp@npm:0.5.3"
+"rapidoc@npm:^10.0.0":
+  version: 10.1.0
+  resolution: "rapidoc@npm:10.1.0"
   dependencies:
-    drange: "npm:^1.0.2"
-    ret: "npm:^0.2.0"
-  checksum: 10/e67238fe5b0a71b1bfe56b964f59fc10d37c0cb05bf686ec624696897b1c9b3cf7a371f8d3257b7c829a67a2a4a9c2c136c1decdad147bc3f62b2147f5cafb2b
-  languageName: node
-  linkType: hard
-
-"rapidoc@npm:^9.3.8":
-  version: 9.3.8
-  resolution: "rapidoc@npm:9.3.8"
-  dependencies:
-    "@apitools/openapi-parser": "npm:0.0.33"
-    base64-arraybuffer: "npm:^1.0.2"
-    buffer: "npm:^6.0.3"
+    "@scalar/openapi-parser": "npm:^0.29.7"
+    github-slugger: "npm:^2.0.0"
     lit: "npm:^3.2.1"
-    marked: "npm:4.3.0"
-    prismjs: "npm:^1.29.0"
-    randexp: "npm:^0.5.3"
-    xml-but-prettier: "npm:^1.0.1"
-  checksum: 10/5f0dfdab8a46621220be60677097e0ce388aaf1f641aff15cf6abb8865876b772d8ea479497fbb0000efd8d59dfbf2d794f793828d30d4624cff612dea96461d
+    marked: "npm:15.0.6"
+    microlighter: "npm:^2.2.0"
+  checksum: 10/bed7462830a4573dc9c67d786eb249dc2f1c64ceb3042ec2db50636034fd6f88fcf11df76a85a9664a70fd3b6a247a769fc8d249818aa177a15b012de939071b
   languageName: node
   linkType: hard
 
@@ -7089,13 +6010,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"repeat-string@npm:^1.5.2":
-  version: 1.6.1
-  resolution: "repeat-string@npm:1.6.1"
-  checksum: 10/1b809fc6db97decdc68f5b12c4d1a671c8e3f65ec4a40c238bc5200e44e85bcc52a54f78268ab9c29fcf5fe4f1343e805420056d1f30fa9a9ee4c2d93e3cc6c0
-  languageName: node
-  linkType: hard
-
 "require-from-string@npm:^2.0.2":
   version: 2.0.2
   resolution: "require-from-string@npm:2.0.2"
@@ -7124,13 +6038,6 @@ __metadata:
     onetime: "npm:^7.0.0"
     signal-exit: "npm:^4.1.0"
   checksum: 10/838dd54e458d89cfbc1a923b343c1b0f170a04100b4ce1733e97531842d7b440463967e521216e8ab6c6f8e89df877acc7b7f4c18ec76e99fb9bf5a60d358d2c
-  languageName: node
-  linkType: hard
-
-"ret@npm:^0.2.0":
-  version: 0.2.2
-  resolution: "ret@npm:0.2.2"
-  checksum: 10/9f16517f77a3b508c529bc22187c132cd7907cd9270601d6794e1c8a58f6990872b4697b4edfdebb4f87017f9f0a285007b740a9ffb8236805b923fd1bc84eb1
   languageName: node
   linkType: hard
 
@@ -7378,16 +6285,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"short-unique-id@npm:^5.3.2":
-  version: 5.3.2
-  resolution: "short-unique-id@npm:5.3.2"
-  bin:
-    short-unique-id: bin/short-unique-id
-    suid: bin/short-unique-id
-  checksum: 10/cd15e46009b9e84700ae305568c00f83322e58531555c6e7031f363ff4204bc88361fe62bf480688261cf2b91794a7806ecaddd682004d33d2a0d328efa0f248
-  languageName: node
-  linkType: hard
-
 "siginfo@npm:^2.0.0":
   version: 2.0.0
   resolution: "siginfo@npm:2.0.0"
@@ -7543,103 +6440,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"swagger-client@npm:^3.29.3":
-  version: 3.39.0
-  resolution: "swagger-client@npm:3.39.0"
-  dependencies:
-    "@babel/runtime-corejs3": "npm:^7.22.15"
-    "@scarf/scarf": "npm:=1.4.0"
-    "@swagger-api/apidom-core": "npm:^1.14.0"
-    "@swagger-api/apidom-error": "npm:^1.14.0"
-    "@swagger-api/apidom-json-pointer": "npm:^1.14.0"
-    "@swagger-api/apidom-ns-asyncapi-2": "npm:^1.14.0"
-    "@swagger-api/apidom-ns-asyncapi-3": "npm:^1.14.0"
-    "@swagger-api/apidom-ns-json-schema-2020-12": "npm:^1.14.0"
-    "@swagger-api/apidom-ns-openapi-2": "npm:^1.14.0"
-    "@swagger-api/apidom-ns-openapi-3-1": "npm:^1.14.0"
-    "@swagger-api/apidom-ns-openapi-3-2": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-api-design-systems-json": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-api-design-systems-yaml": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-arazzo-json-1": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-arazzo-yaml-1": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-asyncapi-json-2": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-asyncapi-json-3": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-asyncapi-yaml-2": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-asyncapi-yaml-3": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-json": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-json-schema-json-2020-12": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-json-schema-yaml-2020-12": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-openapi-json-2": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-openapi-json-3-0": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-openapi-json-3-1": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-openapi-json-3-2": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-2": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-3-0": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-3-1": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-3-2": "npm:^1.14.0"
-    "@swagger-api/apidom-parser-adapter-yaml-1-2": "npm:^1.14.0"
-    "@swagger-api/apidom-reference": "npm:^1.14.0"
-    "@swaggerexpert/cookie": "npm:^2.0.2"
-    deepmerge: "npm:~4.3.0"
-    fast-json-patch: "npm:^3.0.0-1"
-    js-yaml: "npm:^4.3.2"
-    neotraverse: "npm:=1.0.1"
-    node-abort-controller: "npm:^3.1.1"
-    openapi-path-templating: "npm:^2.2.1"
-    openapi-server-url-templating: "npm:^1.3.0"
-    ramda: "npm:^0.30.1"
-    ramda-adjunct: "npm:^5.1.0"
-  dependenciesMeta:
-    "@swagger-api/apidom-ns-asyncapi-2":
-      optional: true
-    "@swagger-api/apidom-ns-asyncapi-3":
-      optional: true
-    "@swagger-api/apidom-ns-openapi-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-api-design-systems-json":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-api-design-systems-yaml":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-arazzo-json-1":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-arazzo-yaml-1":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-asyncapi-json-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-asyncapi-json-3":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-asyncapi-yaml-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-asyncapi-yaml-3":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-json":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-json-schema-json-2020-12":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-json-schema-yaml-2020-12":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-json-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-json-3-0":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-json-3-1":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-json-3-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-3-0":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-3-1":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-openapi-yaml-3-2":
-      optional: true
-    "@swagger-api/apidom-parser-adapter-yaml-1-2":
-      optional: true
-  checksum: 10/7c3ebb9610afe3391cb5eec8c51c6c0a5babc225b776f13b3ee8e055f0547313bb357fe221f1d3f6c435a09b2dcd1d16c8ce25fa1f488ba92dd85ed8e01bdd27
-  languageName: node
-  linkType: hard
-
 "systeminformation@npm:^5.22.11":
   version: 5.33.32
   resolution: "systeminformation@npm:5.33.32"
@@ -7647,6 +6447,13 @@ __metadata:
     systeminformation: lib/cli.js
   checksum: 10/a6cd40f1e6cf5605b0d80eb4fb6d6051809b220a8df1c3a28a58a8663937039349d98b4c679274a6ad8e4646a2b4d90996097986b83a4030b9d7159da1e7db47
   conditions: (os=darwin | os=linux | os=win32 | os=freebsd | os=openbsd | os=netbsd | os=sunos | os=android)
+  languageName: node
+  linkType: hard
+
+"tagged-tag@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "tagged-tag@npm:1.0.0"
+  checksum: 10/e37653df3e495daa7ea7790cb161b810b00075bba2e4d6c93fb06a709e747e3ae9da11a120d0489833203926511b39e038a2affbd9d279cfb7a2f3fcccd30b5d
   languageName: node
   linkType: hard
 
@@ -7767,57 +6574,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tree-sitter-json@npm:=0.24.8":
-  version: 0.24.8
-  resolution: "tree-sitter-json@npm:0.24.8"
-  dependencies:
-    node-addon-api: "npm:^8.2.2"
-    node-gyp: "npm:latest"
-    node-gyp-build: "npm:^4.8.2"
-  peerDependencies:
-    tree-sitter: ^0.21.1
-  peerDependenciesMeta:
-    tree-sitter:
-      optional: true
-  checksum: 10/37c79ae938d9d8e1a3c3c81c17e466e3f3b6a538efd845c91458ef844bf0f4ce36e567832ad7d213f03570c576cccdbf5f30c5437a3c260658b3ecdbf718c468
-  languageName: node
-  linkType: hard
-
-"tree-sitter@npm:=0.21.1":
-  version: 0.21.1
-  resolution: "tree-sitter@npm:0.21.1"
-  dependencies:
-    node-addon-api: "npm:^8.0.0"
-    node-gyp: "npm:latest"
-    node-gyp-build: "npm:^4.8.0"
-  checksum: 10/6656208333de86542e73b14e040fbbdf2c0bce7cf0d6422db401963efb1ab1b31ff7d941c973e714c28838dd5f7257b75c6d55778c6751922c3dea123da6a334
-  languageName: node
-  linkType: hard
-
-"tree-sitter@npm:=0.22.4":
-  version: 0.22.4
-  resolution: "tree-sitter@npm:0.22.4"
-  dependencies:
-    node-addon-api: "npm:^8.3.0"
-    node-gyp: "npm:latest"
-    node-gyp-build: "npm:^4.8.4"
-  checksum: 10/f228a9e1cf0160e5737019d0ce28e561feaaed650c3168603314b72234ba871512d298a4a87de51271e28186eda730634f0e167e4b64473111821696ce35437f
-  languageName: node
-  linkType: hard
-
 "ts-api-utils@npm:^2.5.0":
   version: 2.5.0
   resolution: "ts-api-utils@npm:2.5.0"
   peerDependencies:
     typescript: ">=4.8.4"
   checksum: 10/d5f1936f5618c6ab6942a97b78802217540ced00e7501862ae1f578d9a3aa189fc06050e64cb8951d21f7088e5fd35f53d2bf0d0370a883861c7b05e993ebc44
-  languageName: node
-  linkType: hard
-
-"ts-mixer@npm:^6.0.3, ts-mixer@npm:^6.0.4":
-  version: 6.0.4
-  resolution: "ts-mixer@npm:6.0.4"
-  checksum: 10/f20571a4a4ff7b5e1a2ff659208c1ea9d4180dda932b71d289edc99e25a2948c9048e2e676b930302ac0f8e88279e0da6022823183e67de3906a3f3a8b72ea80
   languageName: node
   linkType: hard
 
@@ -7828,13 +6590,6 @@ __metadata:
     "@ts-morph/common": "npm:~0.27.0"
     code-block-writer: "npm:^13.0.3"
   checksum: 10/0b76beec9f9641bf3304de8f41327db4e563729b4e13b37b546a4231a4310cb760cad0c88fe8d11235bbe6f9de0471dda0992b8c35535a4e4c34033304f22d14
-  languageName: node
-  linkType: hard
-
-"ts-toolbelt@npm:^9.6.0":
-  version: 9.6.0
-  resolution: "ts-toolbelt@npm:9.6.0"
-  checksum: 10/2c2dea2631dbd7372a79cccc6d09a377a6ca2f319f767fd239d2e312cd1d9165a90f8c1777a047227bfdcda6aeba3addbadce88fdfc7f43caf4534d385a43c82
   languageName: node
   linkType: hard
 
@@ -7879,12 +6634,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"types-ramda@npm:^0.30.1":
-  version: 0.30.1
-  resolution: "types-ramda@npm:0.30.1"
+"type-fest@npm:^5.10.0":
+  version: 5.10.0
+  resolution: "type-fest@npm:5.10.0"
   dependencies:
-    ts-toolbelt: "npm:^9.6.0"
-  checksum: 10/b865c8f97df911b82b51b3cb4afa9b52b971d344dd79d203cd118e424a03761aebfea538c643f6283f700a3b4000d07d2168e353691b5caff076542bad78e420
+    tagged-tag: "npm:^1.0.0"
+  checksum: 10/299a575a3d2bbc74f70da508629c448806dd5c51cbd2c5adf05b1755636f9f3b12c803b2c52c0eac561d4472ddc5e8ab42b88954cb238b101c9d4595906aea7f
   languageName: node
   linkType: hard
 
@@ -7983,7 +6738,7 @@ __metadata:
     next-themes: "npm:^0.4.6"
     prettier: "npm:3.9.10"
     prettier-plugin-tailwindcss: "npm:0.8.1"
-    rapidoc: "npm:^9.3.8"
+    rapidoc: "npm:^10.0.0"
     react: "npm:^19.2.3"
     react-day-picker: "npm:10.0.2"
     react-dom: "npm:^19.2.3"
@@ -8034,7 +6789,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici@npm:^8.12.1, undici@npm:^8.4.1":
+"undici@npm:^8.12.1, undici@npm:^8.14.0, undici@npm:^8.4.1":
   version: 8.14.1
   resolution: "undici@npm:8.14.1"
   checksum: 10/1a45107ebb486f4ed6061952b16416c5c5a2f18f117a866af7e00fc1e4b6c2a18f20f1f19785c45bd6160ffa2ac63b52495eceb64f64528e1cb70982e704f513
@@ -8052,13 +6807,6 @@ __metadata:
   version: 2.0.1
   resolution: "universalify@npm:2.0.1"
   checksum: 10/ecd8469fe0db28e7de9e5289d32bd1b6ba8f7183db34f3bfc4ca53c49891c2d6aa05f3fb3936a81285a905cc509fb641a0c3fc131ec786167eff41236ae32e60
-  languageName: node
-  linkType: hard
-
-"unraw@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "unraw@npm:3.0.0"
-  checksum: 10/bc344357abfa2c870f96c6121f479c6252a318404a9401ef0d84ee73e47a7bdc508a38305e7fae78634aed9ec716eb8a7da968ede705e91019b0de28a0fa64f3
   languageName: node
   linkType: hard
 
@@ -8367,13 +7115,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"web-tree-sitter@npm:=0.24.5":
-  version: 0.24.5
-  resolution: "web-tree-sitter@npm:0.24.5"
-  checksum: 10/31bceb4ba9f56570e1037ba87c0c064b3e4699aade25180ec488a6de67b605206c4e4695ce360ca6394e653b08ca74524f8149da905be8d522d45bab2fef2223
-  languageName: node
-  linkType: hard
-
 "webidl-conversions@npm:^8.0.1":
   version: 8.0.1
   resolution: "webidl-conversions@npm:8.0.1"
@@ -8461,15 +7202,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"xml-but-prettier@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "xml-but-prettier@npm:1.0.1"
-  dependencies:
-    repeat-string: "npm:^1.5.2"
-  checksum: 10/dcb4e52dfcb7a696f6f3832e6caf3bce21ce939ae90c2acb85dc1fa4ee16bff697ca41e87a31945e83bf4393baa209ba2751dbda9d8b1191f9280e1ee141afd8
-  languageName: node
-  linkType: hard
-
 "xml-name-validator@npm:^5.0.0":
   version: 5.0.0
   resolution: "xml-name-validator@npm:5.0.0"
@@ -8495,6 +7227,15 @@ __metadata:
   version: 5.0.0
   resolution: "yallist@npm:5.0.0"
   checksum: 10/1884d272d485845ad04759a255c71775db0fac56308764b4c77ea56a20d56679fad340213054c8c9c9c26fcfd4c4b2a90df993b7e0aaf3cdb73c618d1d1a802a
+  languageName: node
+  linkType: hard
+
+"yaml@npm:^2.9.1":
+  version: 2.9.1
+  resolution: "yaml@npm:2.9.1"
+  bin:
+    yaml: bin.mjs
+  checksum: 10/123c5e56a26f4962d3d5954971b2071a533d17041e00ae9ff6a5e634aed2503639bbdeea143b1610eac29613aad95a3a1d10f5fbda87b92203c039ce63934295
   languageName: node
   linkType: hard
 
@@ -8530,7 +7271,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"zod@npm:^3.25.0 || ^4.0.0, zod@npm:^4.2.0, zod@npm:^4.6.6":
+"zod@npm:^3.25.0 || ^4.0.0, zod@npm:^4.2.0, zod@npm:^4.6.6, zod@npm:^4.6.7":
   version: 4.6.7
   resolution: "zod@npm:4.6.7"
   checksum: 10/3ca8b8d6bb401538e59504c543db629ea7beaa775e504c3f22269b406fdffbf1431c856d59a597bf66d8487e4d2be12b03a55d76fc2c63d9f046eae1ca173bca
