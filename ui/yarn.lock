@@ -7665,9 +7665,9 @@ __metadata:
   linkType: hard
 
 "tapable@npm:^2.3.3":
-  version: 2.3.5
-  resolution: "tapable@npm:2.3.5"
-  checksum: 10/edc4472c36ec9eb5a3dc17f4ea1c442d8486ee58dfca48e4cf422a2daa02614d67b749edd1f6ecf7a74f9d272ae243623b112b375a7058c23ab7caf332775e8c
+  version: 2.3.6
+  resolution: "tapable@npm:2.3.6"
+  checksum: 10/fd413799de3cd81698802f7484c493b47d5e894eaf2352a6327d9998b7bed718e973225cf55ef9f85b7358036a5e781c455a2df7982352f9490a1a329535f89a
   languageName: node
   linkType: hard
 
