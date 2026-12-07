@@ -7722,21 +7722,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tldts-core@npm:^7.6.4":
-  version: 7.6.4
-  resolution: "tldts-core@npm:7.6.4"
-  checksum: 10/782bb70ba5814b06371235dd2125e595805d9249c852793905500650b25c1720ae81ddc04ba59a97d02c6168016901746f766be743a4a157e6d3e373565b4d80
+"tldts-core@npm:^7.6.5":
+  version: 7.6.5
+  resolution: "tldts-core@npm:7.6.5"
+  checksum: 10/0cdcdb2808dc60590dac7d0165ee5aeb3bf3b42b54af268348af6c3614c336215d4bf9aaf1cd906e05902415e12eb04d4b58b180dc93f3420eac8c4341d1822d
   languageName: node
   linkType: hard
 
 "tldts@npm:^7.0.5":
-  version: 7.6.4
-  resolution: "tldts@npm:7.6.4"
+  version: 7.6.5
+  resolution: "tldts@npm:7.6.5"
   dependencies:
-    tldts-core: "npm:^7.6.4"
+    tldts-core: "npm:^7.6.5"
   bin:
     tldts: bin/cli.js
-  checksum: 10/71ff58d897d6507588f79c15873dfefdfd764a1a844817fd9d58e6852b5d2503f2e55c2d5b9299d6f70b39e4f7de6f251a1f7ea873dc7b8c73589976be1c691d
+  checksum: 10/ecd384aeb40fbb063d79ac62a0578eed763f874f1491ba0790b83ad710617015c815b6010bf33ec8f7419082463931297c054e15f3d03f55baf99ba3ecf3741d
   languageName: node
   linkType: hard
 
