@@ -74,6 +74,73 @@ Login - this is restricted to glueops.dev at the minute (in google workspace set
 
 Create your org (http://localhost:8080/me) - you should be redirected here after initial login
 
+## Wazuh enrollment with OpenBao (optional)
+
+The worker can enroll bastions into Wazuh with a secret it reads from OpenBao
+through an AppRole. Leave the `OPENBAO_*` and `WAZUH_*` settings in
+`.env.example` unset to turn this off, or set all of them: a partial set stops
+startup.
+
+Store the enrollment secret in a KV v2 mount with the fields `token`, `manager`
+and `port`. Then give each environment its own role, so one can be revoked
+without affecting the others. The names below are examples.
+
+```bash
+export BAO_ADDR=https://vault.example.com
+bao login
+
+bao policy write autoglue-wazuh-read - <<'POLICY'
+path "secret/data/path/to/enrollment" {
+  capabilities = ["read"]
+}
+POLICY
+
+AG_ENV=dev
+bao write "auth/approle/role/autoglue-${AG_ENV}" \
+  token_policies=autoglue-wazuh-read \
+  token_no_default_policy=true \
+  token_type=batch \
+  token_ttl=5m token_max_ttl=5m \
+  secret_id_num_uses=0 \
+  secret_id_ttl=0
+```
+
+The worker logs in for every bootstrap and cluster action, so the `secret_id`
+must not have a use limit. With `secret_id_ttl=0` it never expires either, so
+rotate it yourself.
+
+Create a `secret_id` tagged with what it is for. The tags can appear in audit
+logs, so keep secrets out of them:
+
+```bash
+META=$(jq -nc --arg env "$AG_ENV" --arg created "$(date -u +%F)" \
+  '{app:"autoglue", env:$env, purpose:"wazuh-enrollment", created:$created}')
+ROLE_ID=$(bao read -field=role_id "auth/approle/role/autoglue-${AG_ENV}/role-id")
+RES=$(bao write -format=json "auth/approle/role/autoglue-${AG_ENV}/secret-id" metadata="$META")
+SECRET_ID=$(printf '%s' "$RES" | jq -r .data.secret_id)
+```
+
+Set `OPENBAO_ROLE_ID` and `OPENBAO_SECRET_ID` from those variables. The
+`secret_id` cannot be read again later.
+
+List a role's `secret_id`s by accessor, with their tags:
+
+```bash
+bao list -format=json "auth/approle/role/autoglue-${AG_ENV}/secret-id" | jq -r '.[]' |
+while read -r a; do
+  bao write -format=json "auth/approle/role/autoglue-${AG_ENV}/secret-id-accessor/lookup" \
+    secret_id_accessor="$a" |
+    jq -c '{accessor:.data.secret_id_accessor, tags:.data.metadata}'
+done
+```
+
+Revoke one. To rotate, create the new one and restart the worker with it first:
+
+```bash
+bao write "auth/approle/role/autoglue-${AG_ENV}/secret-id-accessor/destroy" \
+  secret_id_accessor="<accessor>"
+```
+
 ## Background jobs
 
 Jobs run on [River](https://riverqueue.com), backed by the same Postgres
