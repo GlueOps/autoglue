@@ -208,6 +208,7 @@ func pushAssetsToBastion(
 	// - write cluster-specific ssh-config
 	// - write all private keys
 	// - write payload.json
+	// - write the wazuh enroll script
 	clusterDir := fmt.Sprintf("$HOME/autoglue/clusters/%s", c.ID.String())
 	configPath := fmt.Sprintf("$HOME/.ssh/autoglue/cluster-%s.config", c.ID.String())
 
@@ -241,6 +242,15 @@ func pushAssetsToBastion(
 	script.Write(payloadJSON)
 	script.WriteString("\nEOF_PAYLOAD\n")
 	script.WriteString("chmod 600 " + payloadPath + "\n")
+
+	// The enroll script sits beside the payload so make targets can onboard the
+	// cluster's nodes. Written even without Wazuh credentials: docker would
+	// create a directory in place of a missing bind mount source.
+	enrollPath := clusterDir + "/" + wazuhScriptName
+	script.WriteString("cat <<'EOF_WAZUH' | base64 -d > " + enrollPath + "\n")
+	script.WriteString(base64.StdEncoding.EncodeToString([]byte(wazuhEnrollScript)) + "\n")
+	script.WriteString("EOF_WAZUH\n")
+	script.WriteString("chmod 700 " + enrollPath + "\n")
 
 	// If you later want to always include cluster configs automatically, you can
 	// optionally manage ~/.ssh/config here (kept simple for now).
@@ -363,7 +373,7 @@ func runMakeOnBastion(
 	// surface the way a free-text label would.
 	labels := fmt.Sprintf("--label autoglue.cluster=%s --label autoglue.run=%s", c.ID.String(), runID.String())
 
-	cmd := fmt.Sprintf("cd %s && docker run --sig-proxy=false %s -v %s:/root/.ssh -v ./payload.json:/opt/gluekube/platform.json %s:%s make %s", clusterDir, labels, sshDir, c.DockerImage, c.DockerTag, target)
+	cmd := fmt.Sprintf("cd %s && docker run --sig-proxy=false %s -v %s:/root/.ssh -v ./payload.json:/opt/gluekube/platform.json -v ./%s:/opt/gluekube/%s:ro %s:%s make %s", clusterDir, labels, sshDir, wazuhScriptName, wazuhScriptName, c.DockerImage, c.DockerTag, target)
 
 	logger.Info().
 		Str("cmd", cmd).
