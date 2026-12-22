@@ -172,7 +172,13 @@ if [[ "$PACKAGE_STATE" == "installed" ]]; then
     log "Agent is installed but not enrolled; enrolling it"
 
     systemctl stop "$AGENT_SERVICE"
-    printf '%s' "$ENROLLMENT_TOKEN" | "$AGENT_AUTH" --token-file -
+    if ! printf '%s' "$ENROLLMENT_TOKEN" | "$AGENT_AUTH" --token-file -; then
+        # A running agent keeps trying to enroll by itself, so do not leave it
+        # stopped: it can still recover once the manager is back.
+        systemctl enable --now "$AGENT_SERVICE" ||
+            die "Enrollment failed, and the agent could not be started again"
+        die "Enrollment failed; the agent is running and will keep retrying"
+    fi
 else
     log "Downloading Wazuh agent ${WAZUH_VERSION}"
 
