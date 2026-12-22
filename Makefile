@@ -102,7 +102,7 @@ SDK_REPO_CLEAN      := $(call trim,$(SDK_REPO))
 SDK_PKG_CLEAN       := $(call trim,$(SDK_PKG))
 
 # --- phony targets ---
-.PHONY: all prepare ui-install ui-build ui swagger build clean fmt vet tidy upgrade test test-ui test-all \
+.PHONY: all prepare ui-install ui-build ui swagger build clean fmt vet tidy upgrade test test-ui test-all test-enroll-script \
         sdk sdk-go sdk-ts sdk-ts-ui sdk-all help dev ui-compress print-version \
         validate-spec check-tags doctor diff-swagger
 
@@ -172,6 +172,13 @@ test-all: test test-ui ## Run both the Go and the frontend test suites
 test: ## go test -race over packages that build without generated embeds
 	@test -n "$(TEST_PKGS)" || { echo ">> go list returned no packages"; exit 1; }
 	@$(GOCMD) test -race -count=1 $(TEST_PKGS)
+
+test-enroll-script: ## Run the Wazuh enroll script against stubs, in containers
+	@for v in 22.04 24.04; do \
+		echo ">> ubuntu $$v"; \
+		docker run --rm -v "$(CURDIR)/internal/bg/scripts:/scripts:ro" ubuntu:$$v \
+			bash /scripts/wazuh-agent-enroll-test.sh || exit 1; \
+	done
 
 tidy: ## go mod tidy
 	@$(GOCMD) mod tidy

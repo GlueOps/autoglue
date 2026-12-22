@@ -1,6 +1,7 @@
 package pgtest
 
 import (
+	"context"
 	"fmt"
 	"log"
 	"net"
@@ -14,6 +15,9 @@ import (
 	embeddedpostgres "github.com/fergusstrange/embedded-postgres"
 	"github.com/glueops/autoglue/internal/db"
 	"github.com/glueops/autoglue/internal/models"
+	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/riverqueue/river/riverdriver/riverpgxv5"
+	"github.com/riverqueue/river/rivermigrate"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 )
@@ -145,7 +149,28 @@ func initDB() {
 		return
 	}
 
+	if err := migrateRiver(dsn); err != nil {
+		initErr = fmt.Errorf("migrate river: %w", err)
+		return
+	}
+
 	gdb = dbConn
+}
+
+// migrateRiver creates the job queue tables, as app.NewRuntime does.
+func migrateRiver(dsn string) error {
+	ctx := context.Background()
+	pool, err := pgxpool.New(ctx, dsn)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+	migrator, err := rivermigrate.New(riverpgxv5.New(pool), nil)
+	if err != nil {
+		return err
+	}
+	_, err = migrator.Migrate(ctx, rivermigrate.DirectionUp, nil)
+	return err
 }
 
 // DB returns a lazily-initialized *gorm.DB backed by embedded Postgres.

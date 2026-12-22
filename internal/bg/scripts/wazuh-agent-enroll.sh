@@ -29,6 +29,7 @@ umask 077
 
 AGENT_KEYS="/var/ossec/etc/client.keys"
 AGENT_AUTH="/var/ossec/bin/wazuh-agent-auth"
+AGENT_TOKEN="/var/ossec/etc/enrollment_token"
 AGENT_SERVICE="wazuh-agent"
 LOCK_FILE="/run/lock/wazuh-agent-enroll.lock"
 APT_LOCK_TIMEOUT=300
@@ -152,7 +153,6 @@ printf '%s' "$CREDENTIALS" | jq -e '
     def host: ascii_downcase | ltrimstr("[") | rtrimstr("]");
     (.token | gsub("-"; "+") | gsub("_"; "/") | @base64d | fromjson | .adr |
         capture("^(?<host>\\[[^\\]]+\\]|[^:/]+)(:(?<port>[0-9]+))?(/.*)?$")) as $adr |
-    (.manager | length > 0) and
     ($adr.host | host) == (.manager | host) and
     ($adr.port // "1517") == (.port | tostring)
 ' >/dev/null 2>&1 ||
@@ -184,7 +184,11 @@ if [[ "$PACKAGE_STATE" == "installed" ]]; then
     systemctl stop "$AGENT_SERVICE"
     if ! printf '%s' "$ENROLLMENT_TOKEN" | "$AGENT_AUTH" --token-file -; then
         # A running agent keeps trying to enroll by itself, so do not leave it
-        # stopped: it can still recover once the manager is back.
+        # stopped: it can still recover once the manager is back. It retries
+        # with the token stored on disk, which it deletes when the manager
+        # refuses it, so store the current one. Root-only, by the umask.
+        rm -f "$AGENT_TOKEN"
+        printf '%s' "$ENROLLMENT_TOKEN" > "$AGENT_TOKEN"
         systemctl enable --now "$AGENT_SERVICE" ||
             die "Enrollment failed, and the agent could not be started again"
         die "Enrollment failed; the agent is running and will keep retrying"

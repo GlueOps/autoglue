@@ -145,6 +145,38 @@ func TestGetServerLogs_DoneOnlyWhenTerminalAndCaughtUp(t *testing.T) {
 	}
 }
 
+// A bastion is ready before its job has enrolled it into Wazuh, and the
+// enrollment output has to reach whoever is watching.
+func TestGetServerLogs_NotDoneWhileBootstrapRuns(t *testing.T) {
+	db := pgtest.DB(t)
+	orgID := uuid.New()
+	serverID := seedServer(t, db, orgID, "ready")
+	if err := db.Exec(`INSERT INTO river_job (kind, args, max_attempts, queue, state, attempted_at)
+		VALUES ('bootstrap_bastion', jsonb_build_object('server_id', ?::text), 1, 'clusters', 'running', now())`,
+		serverID.String()).Error; err != nil {
+		t.Fatal(err)
+	}
+
+	done := func() bool {
+		rr := httptest.NewRecorder()
+		GetServerLogs(db)(rr, serverLogsReq(&orgID, serverID.String(), ""))
+		if rr.Code != http.StatusOK {
+			t.Fatalf("status = %d (body=%s)", rr.Code, rr.Body.String())
+		}
+		return decodePage(t, rr).Done
+	}
+	if done() {
+		t.Error("done = true while the bootstrap job is running")
+	}
+	if err := db.Exec(`UPDATE river_job SET state = 'completed', finalized_at = now()
+		WHERE args->>'server_id' = ?`, serverID.String()).Error; err != nil {
+		t.Fatal(err)
+	}
+	if !done() {
+		t.Error("done = false after the job finished")
+	}
+}
+
 func TestGetServerLogs_DoesNotLeakAcrossOrgs(t *testing.T) {
 	db := pgtest.DB(t)
 

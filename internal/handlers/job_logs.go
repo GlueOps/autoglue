@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/glueops/autoglue/internal/api/httpmiddleware"
+	"github.com/glueops/autoglue/internal/bg"
 	"github.com/glueops/autoglue/internal/handlers/dto"
 	"github.com/glueops/autoglue/internal/models"
 	"github.com/glueops/autoglue/internal/utils"
@@ -199,6 +200,15 @@ func GetServerLogs(db *gorm.DB) http.HandlerFunc {
 			return
 		}
 
+		// Checked before reading the logs: a job that finishes in between is
+		// then reported as active once more, rather than as done with its last
+		// output missing.
+		active, err := bg.BootstrapActive(db, serverID)
+		if err != nil {
+			utils.WriteError(w, http.StatusInternalServerError, "db_error", "db error")
+			return
+		}
+
 		after, limit := jobLogQuery(r)
 		items, cursor, err := readJobLogs(db, orgID, models.JobLogSubjectServer, serverID, after, limit)
 		if err != nil {
@@ -207,9 +217,10 @@ func GetServerLogs(db *gorm.DB) http.HandlerFunc {
 		}
 
 		// "pending" means it is waiting for a tick to claim it, so more output
-		// is still coming; only a terminal status ends the stream.
+		// is still coming. A terminal status ends the stream once the job is
+		// over too, since a bastion is ready before its Wazuh enrollment ends.
 		status := strings.ToLower(server.Status)
-		done := status == "ready" || status == "failed"
+		done := (status == "ready" || status == "failed") && !active
 
 		utils.WriteJSON(w, http.StatusOK, dto.JobLogPage{
 			Items:      items,
