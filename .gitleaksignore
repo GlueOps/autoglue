@@ -40,3 +40,7 @@ c00a0c3d1e5ac39ef07a8bd463d0297f579814f0:.env.example:generic-api-key:28
 0d10d42442aefc11fdb2c394cf4e5d2eb74495c2:sdk/go/api/openapi.yaml:generic-api-key:1671
 55689084b930289868ac753ba5ea560cf94522ca:sdk/go/api/openapi.yaml:generic-api-key:1986
 55689084b930289868ac753ba5ea560cf94522ca:sdk/go/api/openapi.yaml:generic-api-key:1987
+
+# Google OAuth client secret, confirmed no longer active on 2026-12-22.
+c00a0c3d1e5ac39ef07a8bd463d0297f579814f0:.env.example:generic-api-key:32
+5591200d0fbabf88356ab66c6a33a06352d16ca7:README.md:generic-api-key:37
