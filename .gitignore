@@ -154,3 +154,5 @@ docs/openapi.json
 docs/openapi.yaml
 docs/security
 .dragon-buddy
+
+.scratch/

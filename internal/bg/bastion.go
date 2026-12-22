@@ -164,7 +164,8 @@ func (w *BastionSweepWorker) Work(ctx context.Context, j *river.Job[BastionSweep
 
 type BastionBootstrapWorker struct {
 	river.WorkerDefaults[BastionBootstrapArgs]
-	db *gorm.DB
+	db    *gorm.DB
+	wazuh *WazuhEnroller
 }
 
 // Timeout bounds a single host. The remote script installs packages over a
@@ -283,7 +284,11 @@ func (w *BastionBootstrapWorker) Work(ctx context.Context, j *river.Job[BastionB
 		return fail("ssh_install", fmt.Errorf("%v | tail=%q", err, tail))
 	}
 
-	// 4) Mark ready
+	// 4) Onboard into Wazuh. Separate from the bootstrap script, which runs
+	// under set -x and would write the enrollment token into job_logs.
+	w.wazuh.enrollBastion(ctx, db, &s, w.wazuh.credentials(ctx, sink), sink)
+
+	// 5) Mark ready
 	if err := setServerStatus(db, s.ID, "ready"); err != nil {
 		return fail("set_ready", err)
 	}
