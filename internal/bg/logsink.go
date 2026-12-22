@@ -42,6 +42,10 @@ type LogSink struct {
 	subjectID uuid.UUID
 	stream    string
 
+	// writeMu keeps rows in order: it is held from taking the buffer until its
+	// row is written. Taken before mu, never while holding it.
+	writeMu sync.Mutex
+
 	mu     sync.Mutex
 	buf    []byte
 	tail   []byte
@@ -114,11 +118,24 @@ func (s *LogSink) Write(p []byte) (int, error) {
 
 // System records a line from autoglue itself rather than the remote host, so a
 // reader can tell "starting make bootstrap" from the command's own output.
+//
+// Output received so far is written first, so the transcript reads in the order
+// things happened.
 func (s *LogSink) System(msg string) {
+	s.writeMu.Lock()
+	defer s.writeMu.Unlock()
+	s.flushLocked()
 	s.append(models.JobLogStreamSystem, []byte(msg+"\n"))
 }
 
 func (s *LogSink) flush() {
+	s.writeMu.Lock()
+	defer s.writeMu.Unlock()
+	s.flushLocked()
+}
+
+// flushLocked needs writeMu held.
+func (s *LogSink) flushLocked() {
 	s.mu.Lock()
 	if len(s.buf) == 0 {
 		s.mu.Unlock()

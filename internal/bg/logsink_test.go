@@ -5,6 +5,9 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
+
+	"github.com/glueops/autoglue/internal/models"
 )
 
 func TestTailBufferKeepsOnlyTheEnd(t *testing.T) {
@@ -54,5 +57,24 @@ func TestTailBufferConcurrentWritesDoNotRace(t *testing.T) {
 
 	if got := strings.Count(tb.String(), "\n"); got != 800 {
 		t.Errorf("line count = %d, want 800", got)
+	}
+}
+
+// A status line must come after the output that led to it, although output is
+// buffered and status lines are not.
+func TestLogSinkKeepsOutputBeforeStatusLines(t *testing.T) {
+	f := newBastionFixture(t)
+	sink := NewLogSink(f.db, time.Now().UnixNano(), f.server.OrganizationID, models.JobLogSubjectServer, f.server.ID)
+	_, _ = sink.Write([]byte("output\n"))
+	sink.System("done")
+	_, _ = sink.Write([]byte("more\n"))
+	_ = sink.Close()
+
+	var chunks []string
+	if err := f.db.Model(&models.JobLog{}).Where("subject_id = ?", f.server.ID).Order("id").Pluck("chunk", &chunks).Error; err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(chunks, ""); got != "output\ndone\nmore\n" {
+		t.Errorf("transcript = %q", got)
 	}
 }

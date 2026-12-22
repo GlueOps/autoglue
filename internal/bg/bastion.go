@@ -771,6 +771,9 @@ if [ "$SSH_HARDEN" = "1" ]; then
   # deprecated alias for KbdInteractiveAuthentication since OpenSSH 8.7, and an
   # sshd that rejects it would invalidate this whole file -- taking
   # PasswordAuthentication with it.
+  #
+  # Agent forwarding is deliberately left on: the bastion is the jump host to
+  # private machines that have no public address.
   sudo tee "$confd/10-bastion.conf" >/dev/null <<'EOF'
 # Bastion hardening. Managed by autoglue; local edits are overwritten.
 PasswordAuthentication no
@@ -807,7 +810,7 @@ EOF
       exit 1
     fi
   done
-  echo "SSH hardening verified in effect: password auth and agent forwarding are off"
+  echo "SSH hardening verified in effect: password auth is off"
 
   # lock root password (no effect if already locked)
   if have passwd; then
