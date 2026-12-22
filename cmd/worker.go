@@ -10,6 +10,7 @@ import (
 
 	"github.com/glueops/autoglue/internal/app"
 	"github.com/glueops/autoglue/internal/bg"
+	"github.com/glueops/autoglue/internal/openbao"
 	"github.com/spf13/cobra"
 )
 
@@ -27,9 +28,28 @@ var workerCmd = &cobra.Command{
 		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 		defer stop()
 
+		var wazuh *bg.WazuhEnroller
+		if rt.Cfg.OpenBaoEnabled() {
+			wazuh = bg.NewWazuhEnroller(openbao.New(openbao.Config{
+				Addr:         rt.Cfg.OpenBaoAddr,
+				AppRoleMount: rt.Cfg.OpenBaoAppRoleMount,
+				RoleID:       rt.Cfg.OpenBaoRoleID,
+				SecretID:     rt.Cfg.OpenBaoSecretID,
+			}), bg.WazuhConfig{
+				SecretPath:     rt.Cfg.OpenBaoWazuhSecretPath,
+				ManagerAddress: rt.Cfg.WazuhManagerAddress,
+				ManagerPort:    rt.Cfg.WazuhManagerPort,
+				AgentVersion:   rt.Cfg.WazuhAgentVersion,
+				AgentSHA256:    rt.Cfg.WazuhAgentSHA256,
+			})
+		} else {
+			fmt.Println("⚠️  OpenBao is not configured; bastions will not be enrolled into Wazuh")
+		}
+
 		jobs, err := bg.NewWorkerClient(rt.Pool, bg.Deps{
 			DB:      rt.DB,
 			BaseURL: rt.Cfg.BaseURL,
+			Wazuh:   wazuh,
 		})
 		if err != nil {
 			return fmt.Errorf("init river client: %w", err)

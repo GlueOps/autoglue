@@ -49,6 +49,7 @@ type ClusterActionWorker struct {
 	river.WorkerDefaults[ClusterActionArgs]
 	db      *gorm.DB
 	baseURL string
+	wazuh   *WazuhEnroller
 }
 
 // Timeout covers the full prepare -> ping-servers -> bootstrap sequence, whose
@@ -188,7 +189,9 @@ func (w *ClusterActionWorker) Work(ctx context.Context, j *river.Job[ClusterActi
 		dtoCluster.OrgSecret = &orgSecret
 		dtoCluster.BaseURL = baseURL
 
-		payloadJSON, err := json.MarshalIndent(dtoCluster, "", "  ")
+		wazuhCreds := w.wazuh.credentials(ctx, sink)
+
+		payloadJSON, err := json.MarshalIndent(clusterPayload{ClusterResponse: dtoCluster, Wazuh: wazuhCreds}, "", "  ")
 		if err != nil {
 			_ = setClusterStatus(db, c.ID, clusterStatusFailed, err.Error())
 			updateRun("failed", err.Error())
@@ -205,6 +208,10 @@ func (w *ClusterActionWorker) Work(ctx context.Context, j *river.Job[ClusterActi
 				return fmt.Errorf("push assets: %w", err)
 			}
 		}
+
+		// Reaches bastions bootstrapped before Wazuh onboarding existed, and
+		// retries any whose enrollment failed at bootstrap.
+		w.wazuh.enrollBastion(ctx, db, c.BastionServer, wazuhCreds, sink)
 
 		if err := setClusterStatus(db, c.ID, clusterStatusPending, ""); err != nil {
 			updateRun("failed", err.Error())

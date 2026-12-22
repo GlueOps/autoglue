@@ -29,6 +29,8 @@ const (
 type Deps struct {
 	DB      *gorm.DB
 	BaseURL string
+	// Wazuh is nil when OpenBao is not configured.
+	Wazuh *WazuhEnroller
 }
 
 // Client is the River client type used throughout. Aliased so callers do not
@@ -50,8 +52,8 @@ func NewWorkerClient(pool *pgxpool.Pool, d Deps) (*Client, error) {
 	workers := river.NewWorkers()
 
 	river.AddWorker(workers, &BastionSweepWorker{db: d.DB})
-	river.AddWorker(workers, &BastionBootstrapWorker{db: d.DB})
-	river.AddWorker(workers, &ClusterActionWorker{db: d.DB, baseURL: d.BaseURL})
+	river.AddWorker(workers, &BastionBootstrapWorker{db: d.DB, wazuh: d.Wazuh})
+	river.AddWorker(workers, &ClusterActionWorker{db: d.DB, baseURL: d.BaseURL, wazuh: d.Wazuh})
 	river.AddWorker(workers, &DNSReconcileWorker{db: d.DB})
 	river.AddWorker(workers, &DbBackupWorker{db: d.DB})
 	river.AddWorker(workers, &JobLogsCleanupWorker{db: d.DB})
