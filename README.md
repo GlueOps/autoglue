@@ -117,18 +117,17 @@ weeks after a bootstrap failed — long after the row itself has been expired.
 
 Once you have an org - create a set of api keys for your org:
 They will be in the format of:
-Example values only; these are not real secrets.
 ```text
-Org Key: org_lnJwmyyWH7JC-JgZo5v3Kw
-Org Secret: fqd9yebGMfK6h5HSgWn4sXrwr9xlFbvbIYtNylRElMQ
+Org Key: <your org key>
+Org Secret: <your org secret>
 ```
 
 use them in terraform/envs/dev/terraform.tfvars
 
 in my example here, i also create ssh keys in my example:
 ```terraform
-org_key = "org_lnJwmyyWH7JC-JgZo5v3Kw"
-org_secret = "fqd9yebGMfK6h5HSgWn4sXrwr9xlFbvbIYtNylRElMQ"
+org_key = "<your org key>"
+org_secret = "<your org secret>"
 
 ssh_keys = {
   bastionKey = {

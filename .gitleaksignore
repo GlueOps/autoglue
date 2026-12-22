@@ -1,0 +1,42 @@
+# Reviewed findings in git history. Each line is one finding in one commit, so
+# nothing new is hidden. Do not add a credential here unless it is known to be
+# revoked or never used.
+
+# Org key and secret, and SSH key IDs, from local tests of the Terraform provider
+# against localhost. The state files also hold SSH private keys from those tests,
+# which were never installed on a server.
+0d10d42442aefc11fdb2c394cf4e5d2eb74495c2:terraform/envs/dev/terraform.tfstate.backup:generic-api-key:1
+0d10d42442aefc11fdb2c394cf4e5d2eb74495c2:terraform/envs/dev/terraform.tfvars:generic-api-key:2
+162470c90f28766e166d0876998695f99fe2e07a:repomix-output.xml:generic-api-key:34850
+162470c90f28766e166d0876998695f99fe2e07a:repomix-output.xml:generic-api-key:34858
+28068191f4f7e210f4056509f18e2e2055547d85:repomix-output.xml:generic-api-key:34850
+28068191f4f7e210f4056509f18e2e2055547d85:repomix-output.xml:generic-api-key:34858
+43f854932031f3da43290fd98b864602cede5b62:terraform/envs/dev/terraform.tfstate.backup:generic-api-key:1
+43f854932031f3da43290fd98b864602cede5b62:terraform/envs/dev/terraform.tfstate:generic-api-key:1
+5591200d0fbabf88356ab66c6a33a06352d16ca7:README.md:generic-api-key:106
+5591200d0fbabf88356ab66c6a33a06352d16ca7:README.md:generic-api-key:98
+
+# Pinned GitHub Action commit hashes, not tokens.
+162470c90f28766e166d0876998695f99fe2e07a:repomix-output.xml:sourcegraph-access-token:38490
+162470c90f28766e166d0876998695f99fe2e07a:repomix-output.xml:sourcegraph-access-token:38496
+162470c90f28766e166d0876998695f99fe2e07a:repomix-output.xml:sourcegraph-access-token:38504
+162470c90f28766e166d0876998695f99fe2e07a:repomix-output.xml:sourcegraph-access-token:38510
+162470c90f28766e166d0876998695f99fe2e07a:repomix-output.xml:sourcegraph-access-token:38520
+162470c90f28766e166d0876998695f99fe2e07a:repomix-output.xml:sourcegraph-access-token:38532
+28068191f4f7e210f4056509f18e2e2055547d85:repomix-output.xml:sourcegraph-access-token:38490
+28068191f4f7e210f4056509f18e2e2055547d85:repomix-output.xml:sourcegraph-access-token:38496
+28068191f4f7e210f4056509f18e2e2055547d85:repomix-output.xml:sourcegraph-access-token:38504
+28068191f4f7e210f4056509f18e2e2055547d85:repomix-output.xml:sourcegraph-access-token:38510
+28068191f4f7e210f4056509f18e2e2055547d85:repomix-output.xml:sourcegraph-access-token:38520
+28068191f4f7e210f4056509f18e2e2055547d85:repomix-output.xml:sourcegraph-access-token:38532
+
+# Sample keys from .env.example. Never use these in a deployment.
+5591200d0fbabf88356ab66c6a33a06352d16ca7:README.md:generic-api-key:33
+95bd9615d175be891562a1bb9ff61c7fc8511c3d:.env.example:generic-api-key:7
+c00a0c3d1e5ac39ef07a8bd463d0297f579814f0:.env.example:generic-api-key:28
+
+# Example values in the generated API spec.
+0d10d42442aefc11fdb2c394cf4e5d2eb74495c2:sdk/go/api/openapi.yaml:generic-api-key:1670
+0d10d42442aefc11fdb2c394cf4e5d2eb74495c2:sdk/go/api/openapi.yaml:generic-api-key:1671
+55689084b930289868ac753ba5ea560cf94522ca:sdk/go/api/openapi.yaml:generic-api-key:1986
+55689084b930289868ac753ba5ea560cf94522ca:sdk/go/api/openapi.yaml:generic-api-key:1987

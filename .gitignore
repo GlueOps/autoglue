@@ -142,6 +142,9 @@ notes.txt
 .terraform
 .terraform.lock*
 terraform.tfstate*
+*.tfvars
+!*.example.tfvars
+repomix-output.xml
 
 ui/src/sdk
 sdk/ts/**/*
