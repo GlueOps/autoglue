@@ -28,6 +28,13 @@ jobs:
         with:
           go-version-file: go.mod
 
+      # make test leaves this package out because it embeds generated files.
+      - name: Test the API package
+        run: |
+          make swagger
+          mkdir -p internal/web/dist && touch internal/web/dist/index.html
+          go test -race ./internal/api
+
       - name: Test
         run: make test
 

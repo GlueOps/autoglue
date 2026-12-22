@@ -12,8 +12,13 @@ docker compose up -d
 ```
 
 ## Generate JWT tokens used for auth in the DB
-Private Key is encrypted by `JWT_PRIVATE_ENC_KEY`
-If this is not set, the private key is stored in plain text in the DB - its never exposed at any rate
+The private keys are encrypted with `JWT_PRIVATE_ENC_KEY`, which is required. Generate your own and set it in `.env`:
+
+```bash
+openssl rand -base64 32 | tr '+/' '-_' | tr -d '='
+```
+
+Then generate the signing keys:
 
 ```bash
 go run . keys generate
