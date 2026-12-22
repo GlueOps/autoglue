@@ -96,7 +96,9 @@ func (w *WazuhEnroller) credentials(ctx context.Context, sink *LogSink) *wazuhEn
 	if err != nil {
 		// Org members can read the job log, and the error names the OpenBao
 		// host and secret path, so it only goes to the worker's own log.
-		log.Warn().Err(err).Msg("[wazuh] could not fetch enrollment secret")
+		log.Warn().Err(err).Int64("job", sink.jobID).
+			Str("subject_type", sink.subject).Str("subject_id", sink.subjectID.String()).
+			Msg("[wazuh] could not fetch enrollment secret")
 		sink.System("WARNING: could not fetch the wazuh enrollment secret, continuing without it; the worker log has the reason")
 		return nil
 	}

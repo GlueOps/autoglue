@@ -57,14 +57,46 @@ func (BastionBootstrapArgs) InsertOpts() river.InsertOpts {
 		// Never bootstrap the same host twice concurrently: the remote script
 		// takes apt/dpkg locks and two runs would fight over them.
 		UniqueOpts: river.UniqueOpts{
-			ByArgs: true,
-			ByState: []rivertype.JobState{
-				rivertype.JobStateAvailable, rivertype.JobStateScheduled,
-				rivertype.JobStateRunning, rivertype.JobStateRetryable,
-				rivertype.JobStatePending,
-			},
+			ByArgs:  true,
+			ByState: bootstrapActiveStates,
 		},
 	}
+}
+
+// bootstrapActiveStates are the states in which a bootstrap still has work to
+// do.
+var bootstrapActiveStates = []rivertype.JobState{
+	rivertype.JobStateAvailable, rivertype.JobStateScheduled,
+	rivertype.JobStateRunning, rivertype.JobStateRetryable,
+	rivertype.JobStatePending,
+}
+
+// bootstrapTimeout bounds one bootstrap attempt.
+const bootstrapTimeout = 30 * time.Minute
+
+// BootstrapActive reports whether a bootstrap job for the server is queued or
+// running. The server's status does not say: a bastion is marked ready before
+// it is enrolled into Wazuh.
+//
+// A job still marked running past its timeout lost its worker and will not
+// produce any more output, so it does not count.
+func BootstrapActive(db *gorm.DB, serverID uuid.UUID) (bool, error) {
+	args, err := json.Marshal(BastionBootstrapArgs{ServerID: serverID})
+	if err != nil {
+		return false, err
+	}
+	states := make([]string, len(bootstrapActiveStates))
+	for i, s := range bootstrapActiveStates {
+		states[i] = string(s)
+	}
+	var active bool
+	err = db.Raw(`SELECT EXISTS (
+		SELECT 1 FROM river_job
+		WHERE kind = ? AND args @> ?::jsonb AND state::text IN ?
+		  AND (state <> 'running' OR attempted_at > ?))`,
+		BastionBootstrapArgs{}.Kind(), string(args), states, time.Now().Add(-bootstrapTimeout),
+	).Scan(&active).Error
+	return active, err
 }
 
 type BastionBootstrapFailure struct {
@@ -135,12 +167,25 @@ func (w *BastionSweepWorker) Work(ctx context.Context, j *river.Job[BastionSweep
 
 	dispatched := 0
 	for _, id := range claimedIDs {
-		if _, err := client.Insert(ctx, BastionBootstrapArgs{ServerID: id}, nil); err != nil {
+		res, err := client.Insert(ctx, BastionBootstrapArgs{ServerID: id}, nil)
+		if err != nil {
 			// Hand the server back so a later tick retries it, rather than
 			// leaving it stranded in provisioning.
 			log.Error().Err(err).Str("server_id", id.String()).
 				Msg("[bastion] could not dispatch bootstrap; returning server to pending")
 			_ = setServerStatus(db, id, "pending")
+			continue
+		}
+		if res.UniqueSkippedAsDuplicate {
+			// The previous bootstrap is still running, most likely enrolling a
+			// bastion it already marked ready. It will not touch the status
+			// again, so keep the request and let a later tick pick it up.
+			log.Info().Str("server_id", id.String()).
+				Msg("[bastion] bootstrap already running; returning server to pending")
+			if err := setServerStatus(db, id, "pending"); err != nil {
+				log.Error().Err(err).Str("server_id", id.String()).
+					Msg("[bastion] could not return server to pending")
+			}
 			continue
 		}
 		dispatched++
@@ -172,7 +217,7 @@ type BastionBootstrapWorker struct {
 // network that may be slow, so this is generous, but it is per server rather
 // than per tick.
 func (w *BastionBootstrapWorker) Timeout(*river.Job[BastionBootstrapArgs]) time.Duration {
-	return 30 * time.Minute
+	return bootstrapTimeout
 }
 
 func (w *BastionBootstrapWorker) Work(ctx context.Context, j *river.Job[BastionBootstrapArgs]) error {
