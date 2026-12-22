@@ -38,24 +38,23 @@ const (
 type WazuhConfig struct {
 	// SecretPath is the KV v2 API path of the enrollment secret.
 	SecretPath string
-	// ManagerAddress and ManagerPort must match the secret, so that whoever can
-	// write the secret cannot also choose where hosts report to.
+	// ManagerAddress and ManagerPort are the manager's enrollment endpoint. An
+	// agent takes its manager from the token alone, so the script refuses a
+	// token that names a different one.
 	ManagerAddress string
 	ManagerPort    string
 	AgentVersion   string
 	AgentSHA256    string
 }
 
-// wazuhEnrollment is what the enroll script reads on stdin. Token, Manager and
-// Port are the secret stored in OpenBao; the rest comes from WazuhConfig.
+// wazuhEnrollment is what the enroll script reads on stdin. Token is the secret
+// stored in OpenBao; the rest comes from WazuhConfig.
 type wazuhEnrollment struct {
-	Token   string `json:"token"`
-	Manager string `json:"manager"`
-	// Port accepts both 1234 and "1234", since either is easy to end up with
-	// when writing the secret by hand.
-	Port         json.Number `json:"port"`
-	AgentVersion string      `json:"agent_version"`
-	AgentSHA256  string      `json:"agent_sha256"`
+	Token        string `json:"token"`
+	Manager      string `json:"manager"`
+	Port         string `json:"port"`
+	AgentVersion string `json:"agent_version"`
+	AgentSHA256  string `json:"agent_sha256"`
 }
 
 // clusterPayload is payload.json on the bastion: the cluster, plus what only
@@ -87,21 +86,27 @@ func (w *WazuhEnroller) credentials(ctx context.Context, sink *LogSink) *wazuhEn
 	if w == nil {
 		return nil
 	}
-	var e wazuhEnrollment
-	err := w.bao.ReadKV(ctx, w.cfg.SecretPath, &e)
-	if err == nil && (e.Token == "" || e.Manager == "" || e.Port == "") {
-		err = errors.New("secret must have token, manager and port")
+	var secret struct {
+		Token string `json:"token"`
 	}
-	if err == nil && (e.Manager != w.cfg.ManagerAddress || e.Port.String() != w.cfg.ManagerPort) {
-		err = errors.New("the secret's manager and port do not match the configured ones")
+	err := w.bao.ReadKV(ctx, w.cfg.SecretPath, &secret)
+	if err == nil && secret.Token == "" {
+		err = errors.New("secret has no token")
 	}
 	if err != nil {
+		// Org members can read the job log, and the error names the OpenBao
+		// host and secret path, so it only goes to the worker's own log.
 		log.Warn().Err(err).Msg("[wazuh] could not fetch enrollment secret")
-		sink.System("WARNING: could not fetch the wazuh enrollment secret, continuing without it: " + err.Error())
+		sink.System("WARNING: could not fetch the wazuh enrollment secret, continuing without it; the worker log has the reason")
 		return nil
 	}
-	e.AgentVersion, e.AgentSHA256 = w.cfg.AgentVersion, w.cfg.AgentSHA256
-	return &e
+	return &wazuhEnrollment{
+		Token:        secret.Token,
+		Manager:      w.cfg.ManagerAddress,
+		Port:         w.cfg.ManagerPort,
+		AgentVersion: w.cfg.AgentVersion,
+		AgentSHA256:  w.cfg.AgentSHA256,
+	}
 }
 
 // enrollBastion delivers the enroll script to a bastion and runs it. The script
@@ -137,8 +142,9 @@ func runWazuhEnroll(ctx context.Context, db *gorm.DB, s *models.Server, creds *w
 	const remote = `"$HOME/autoglue/` + wazuhScriptName + `"`
 
 	// Renamed into place, so a dropped connection cannot leave half a script.
-	deliver := `set -eu; mkdir -p "$HOME/autoglue"; cat > ` + remote + `.tmp; ` +
-		`chmod 700 ` + remote + `.tmp; mv -f ` + remote + `.tmp ` + remote
+	// $$ keeps two jobs on one bastion from sharing a temporary file.
+	deliver := `set -eu; mkdir -p "$HOME/autoglue"; tmp=` + remote + `.$$.tmp; ` +
+		`cat > "$tmp"; chmod 700 "$tmp"; mv -f "$tmp" ` + remote
 	if err := runWithStdin(ctx, client, deliver, wazuhEnrollScript, out); err != nil {
 		return fmt.Errorf("deliver script: %w", err)
 	}

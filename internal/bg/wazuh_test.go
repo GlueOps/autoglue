@@ -111,7 +111,7 @@ func testEnroller(t *testing.T, status int) *WazuhEnroller {
 			return
 		}
 		w.WriteHeader(status)
-		_, _ = w.Write([]byte(`{"data":{"data":{"token":"` + testEnrollToken + `","manager":"siem.example.com","port":"1234"}}}`))
+		_, _ = w.Write([]byte(`{"data":{"data":{"token":"` + testEnrollToken + `","manager":"ignored.example.com","port":1}}}`))
 	}))
 	t.Cleanup(srv.Close)
 	return NewWazuhEnroller(openbao.New(openbao.Config{Addr: srv.URL, AppRoleMount: "approle"}), WazuhConfig{
@@ -153,7 +153,8 @@ func TestBastionBootstrapEnrollsIntoWazuh(t *testing.T) {
 		t.Error("delivered script differs from the embedded one")
 	}
 	var creds wazuhEnrollment
-	if err := json.Unmarshal([]byte(execs[2].stdin), &creds); err != nil || creds.Token != testEnrollToken || creds.Port != "1234" ||
+	if err := json.Unmarshal([]byte(execs[2].stdin), &creds); err != nil || creds.Token != testEnrollToken ||
+		creds.Manager != "siem.example.com" || creds.Port != "1234" ||
 		creds.AgentVersion != "1.2.3" || creds.AgentSHA256 != "abc" {
 		t.Errorf("enroll stdin: creds decoded wrongly, err = %v", err)
 	}
@@ -164,6 +165,9 @@ func TestBastionBootstrapEnrollsIntoWazuh(t *testing.T) {
 	}
 	if strings.Contains(logs, testEnrollToken) {
 		t.Error("token is in job_logs")
+	}
+	if ready := strings.Index(logs, "bastion ready"); ready < 0 || ready > strings.Index(logs, "enrolling bastion") {
+		t.Error("the bastion must be ready before it is enrolled")
 	}
 }
 
@@ -186,24 +190,10 @@ func TestBastionBootstrapSurvivesWazuhFailure(t *testing.T) {
 			if !strings.Contains(logs, tc.want) {
 				t.Errorf("transcript does not explain the failure: %q", logs)
 			}
+			if strings.Contains(logs, "http://") || strings.Contains(logs, "secret/data") {
+				t.Errorf("transcript names the OpenBao host or path: %q", logs)
+			}
 		})
-	}
-}
-
-func TestWazuhRejectsUnexpectedManager(t *testing.T) {
-	f := newBastionFixture(t)
-	sshd := startRecordingSSHD(t, "")
-	w := testEnroller(t, 200)
-	w.cfg.ManagerAddress = "other.example.com"
-	logs := bootstrap(t, f, w)
-	if got := f.status(t); got != "ready" {
-		t.Fatalf("status = %q, want ready", got)
-	}
-	if n := len(sshd.all()); n != 1 {
-		t.Errorf("got %d commands, want only the bootstrap", n)
-	}
-	if !strings.Contains(logs, "do not match") {
-		t.Errorf("transcript does not explain the mismatch: %q", logs)
 	}
 }
 
@@ -223,7 +213,7 @@ func TestClusterPayloadShape(t *testing.T) {
 	if m["name"] != "c1" {
 		t.Error("cluster fields must stay at the top level")
 	}
-	if w, _ := m["wazuh"].(map[string]any); w["token"] != "t" || w["port"] != float64(1234) {
+	if w, _ := m["wazuh"].(map[string]any); w["token"] != "t" || w["port"] != "1234" {
 		t.Errorf("wazuh = %v", m["wazuh"])
 	}
 	if _, ok := marshal(nil)["wazuh"]; ok {

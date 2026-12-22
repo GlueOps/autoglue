@@ -81,8 +81,16 @@ through an AppRole. Leave the `OPENBAO_*` and `WAZUH_*` settings in
 `.env.example` unset to turn this off, or set all of them: a partial set stops
 startup.
 
-Store the enrollment secret in a KV v2 mount with the fields `token`, `manager`
-and `port`. Then give each environment its own role, so one can be revoked
+Store the enrollment token in a KV v2 mount, in the field `token`. It is read for
+every bootstrap and cluster action, so a rotated token is used from the next one
+on. An enrolled agent has its own key and does not need the token again.
+
+`WAZUH_MANAGER_ADDRESS` and `WAZUH_MANAGER_PORT` say which manager a deployment
+uses. Wazuh agents take the manager from the token, so a token made for another
+one is refused. The port is the one agents enroll on, 1517 by default. Changing
+these settings does not move hosts that are already enrolled.
+
+Then give each environment its own role, so one can be revoked
 without affecting the others. The names below are examples.
 
 ```bash
