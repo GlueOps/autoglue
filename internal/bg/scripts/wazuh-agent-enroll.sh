@@ -128,14 +128,11 @@ if [[ -z "$CREDENTIALS" ]]; then
                 --header @- \
                 "${OPENBAO_ADDR%/}/v1/${OPENBAO_WAZUH_SECRET_PATH}" |
             jq -ec '.data.data' |
-            jq -c --arg version "$WAZUH_AGENT_VERSION" --arg sha256 "$WAZUH_AGENT_SHA256" \
-                '. + {agent_version: $version, agent_sha256: $sha256}'
+            jq -c --arg manager "$WAZUH_MANAGER_ADDRESS" --arg port "$WAZUH_MANAGER_PORT" \
+                --arg version "$WAZUH_AGENT_VERSION" --arg sha256 "$WAZUH_AGENT_SHA256" \
+                '{token, manager: $manager, port: $port,
+                  agent_version: $version, agent_sha256: $sha256}'
     )"
-
-    [[ "$(printf '%s' "$CREDENTIALS" | jq -r '.manager')" == "$WAZUH_MANAGER_ADDRESS" ]] ||
-        die "Unexpected manager address"
-    [[ "$(printf '%s' "$CREDENTIALS" | jq -r '.port')" == "$WAZUH_MANAGER_PORT" ]] ||
-        die "Unexpected manager port"
 fi
 unset OPENBAO_TOKEN
 
@@ -147,6 +144,19 @@ ENROLLMENT_TOKEN="$(
         select(test("[^A-Za-z0-9_-]") | not)
     '
 )"
+
+# The agent takes its manager from the token and nowhere else, so a token made
+# for another deployment would enroll this host there. The token is base64url
+# JSON whose adr is host[:port][/prefix], without the port when it is 1517.
+printf '%s' "$CREDENTIALS" | jq -e '
+    def host: ascii_downcase | ltrimstr("[") | rtrimstr("]");
+    (.token | gsub("-"; "+") | gsub("_"; "/") | @base64d | fromjson | .adr |
+        capture("^(?<host>\\[[^\\]]+\\]|[^:/]+)(:(?<port>[0-9]+))?(/.*)?$")) as $adr |
+    (.manager | length > 0) and
+    ($adr.host | host) == (.manager | host) and
+    ($adr.port // "1517") == (.port | tostring)
+' >/dev/null 2>&1 ||
+    die "The enrollment token is not for the configured Wazuh manager and port"
 
 WAZUH_VERSION="$(printf '%s' "$CREDENTIALS" | jq -er '.agent_version')"
 PACKAGE_SHA256="$(printf '%s' "$CREDENTIALS" | jq -er '.agent_sha256')"

@@ -284,16 +284,17 @@ func (w *BastionBootstrapWorker) Work(ctx context.Context, j *river.Job[BastionB
 		return fail("ssh_install", fmt.Errorf("%v | tail=%q", err, tail))
 	}
 
-	// 4) Onboard into Wazuh. Separate from the bootstrap script, which runs
-	// under set -x and would write the enrollment token into job_logs.
-	w.wazuh.enrollBastion(ctx, db, &s, w.wazuh.credentials(ctx, sink), sink)
-
-	// 5) Mark ready
+	// 4) Mark ready
 	if err := setServerStatus(db, s.ID, "ready"); err != nil {
 		return fail("set_ready", err)
 	}
 
 	sink.System("bastion ready")
+
+	// 5) Onboard into Wazuh, after the bastion is usable: with the manager down
+	// this takes minutes. Separate from the bootstrap script, which runs under
+	// set -x and would write the enrollment token into job_logs.
+	w.wazuh.enrollBastion(ctx, db, &s, w.wazuh.credentials(ctx, sink), sink)
 
 	log.Info().Str("server_id", s.ID.String()).
 		Int64("elapsed_ms", time.Since(start).Milliseconds()).
