@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FC } from "react"
+import { useState, type FC } from "react"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
@@ -15,73 +15,32 @@ import {
   SelectValue,
 } from "@/components/ui/select.tsx"
 
+// Requests carry this deployment's session, so always send them back to it.
+// default-api-server alone only picks from the spec's own list, and falls back
+// to production when this origin is not on it.
+const apiServer = `${window.location.origin}/api/v1`
+
 type RdThemeMode = "auto" | "light" | "dark"
 
 export const DocsPage: FC = () => {
-  const rdRef = useRef<any>(null)
   const { theme, systemTheme, setTheme } = useTheme()
 
-  const [orgId, setOrgId] = useState("")
+  // Read before the first render: <rapi-doc> 15 does not send an API key that
+  // is set between its creation and the spec loading.
+  const [orgId, setOrgId] = useState(() => localStorage.getItem("autoglue.org") ?? "")
   const [rdThemeMode, setRdThemeMode] = useState<RdThemeMode>("auto")
 
-  useEffect(() => {
-    const stateSetter = () => {
-      const stored = localStorage.getItem("autoglue.org")
-      if (stored) setOrgId(stored)
-    }
-
-    stateSetter()
-  }, [])
-
-  useEffect(() => {
-    const rd = rdRef.current
-    if (!rd) return
-
-    let effectiveTheme: "light" | "dark"
-    if (rdThemeMode === "light") {
-      effectiveTheme = "light"
-    } else if (rdThemeMode === "dark") {
-      effectiveTheme = "dark"
-    } else {
-      const appTheme = theme === "system" ? systemTheme : theme
-      effectiveTheme = appTheme === "dark" ? "dark" : "light"
-    }
-
-    rd.setAttribute("theme", effectiveTheme)
-
-    if (typeof window !== "undefined") {
-      const defaultServer = `${window.location.origin}/api/v1`
-      rd.setAttribute("default-api-server", defaultServer)
-    }
-
-    if (orgId) {
-      rd.setAttribute("api-key-name", "X-ORG-ID")
-      rd.setAttribute("api-key-location", "header")
-      rd.setAttribute("api-key-value", orgId)
-    } else {
-      rd.removeAttribute("api-key-value")
-    }
-  }, [theme, systemTheme, rdThemeMode, orgId])
+  const appTheme = theme === "system" ? systemTheme : theme
+  const autoTheme = appTheme === "dark" ? "dark" : "light"
+  const colorScheme = rdThemeMode === "auto" ? autoTheme : rdThemeMode
 
   const handleSaveOrg = () => {
-    const trimmed = orgId.trim()
-    localStorage.setItem("autoglue.org", trimmed)
-    const rd = rdRef.current
-    if (!rd) return
-
-    if (trimmed) {
-      rd.setAttribute("api-key-value", trimmed)
-    } else {
-      rd.removeAttribute("api-key-value")
-    }
+    localStorage.setItem("autoglue.org", orgId.trim())
   }
 
   const handleResetOrg = () => {
     localStorage.removeItem("autoglue.org")
     setOrgId("")
-    const rd = rdRef.current
-    if (!rd) return
-    rd.removeAttribute("api-key-value")
   }
 
   return (
@@ -148,11 +107,15 @@ export const DocsPage: FC = () => {
         </CardContent>
       </Card>
 
-      {/* @ts-expect-error ts-2339 */}
       <rapi-doc
-        ref={rdRef}
         id="autoglue-docs"
         spec-url="/swagger/openapi.json"
+        server-url={apiServer}
+        default-api-server={apiServer}
+        color-scheme={colorScheme}
+        api-key-name="X-ORG-ID"
+        api-key-location="header"
+        api-key-value={orgId.trim() || undefined}
         render-style="read"
         show-header="false"
         persist-auth="true"
