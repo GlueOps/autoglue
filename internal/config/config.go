@@ -3,6 +3,8 @@ package config
 import (
 	"errors"
 	"fmt"
+	"net/url"
+	"regexp"
 	"strings"
 	"sync"
 
@@ -37,7 +39,23 @@ type Config struct {
 	DBStudioPort    string
 	DBStudioUser    string
 	DBStudioPass    string
+
+	// OpenBao and Wazuh are configured together or not at all. See
+	// OpenBaoEnabled.
+	OpenBaoAddr            string
+	OpenBaoAppRoleMount    string
+	OpenBaoRoleID          string
+	OpenBaoSecretID        string
+	OpenBaoWazuhSecretPath string
+	WazuhManagerAddress    string
+	WazuhManagerPort       string
+	WazuhAgentVersion      string
+	WazuhAgentSHA256       string
 }
+
+// OpenBaoEnabled reports whether OpenBao is configured. validateConfig rejects
+// a partial configuration, so one field is enough to tell.
+func (c Config) OpenBaoEnabled() bool { return c.OpenBaoAddr != "" }
 
 var (
 	once    sync.Once
@@ -63,6 +81,8 @@ func Load() (Config, error) {
 		v.SetDefault("db_studio.user", "")
 		v.SetDefault("db_studio.pass", "")
 		v.SetDefault("base.url", "")
+
+		v.SetDefault("openbao.approle_mount", "approle")
 
 		v.SetDefault("ui.dev", false)
 		v.SetDefault("env", "development")
@@ -98,6 +118,15 @@ func Load() (Config, error) {
 			"db_studio.port",
 			"db_studio.user",
 			"db_studio.pass",
+			"openbao.addr",
+			"openbao.approle_mount",
+			"openbao.role_id",
+			"openbao.secret_id",
+			"openbao.wazuh_secret_path",
+			"wazuh.manager_address",
+			"wazuh.manager_port",
+			"wazuh.agent_version",
+			"wazuh.agent_sha256",
 		}
 		for _, k := range keys {
 			_ = v.BindEnv(k)
@@ -130,6 +159,16 @@ func Load() (Config, error) {
 			DBStudioPort:    v.GetString("db_studio.port"),
 			DBStudioUser:    v.GetString("db_studio.user"),
 			DBStudioPass:    v.GetString("db_studio.pass"),
+
+			OpenBaoAddr:            strings.TrimSpace(v.GetString("openbao.addr")),
+			OpenBaoAppRoleMount:    v.GetString("openbao.approle_mount"),
+			OpenBaoRoleID:          strings.TrimSpace(v.GetString("openbao.role_id")),
+			OpenBaoSecretID:        strings.TrimSpace(v.GetString("openbao.secret_id")),
+			OpenBaoWazuhSecretPath: strings.TrimSpace(v.GetString("openbao.wazuh_secret_path")),
+			WazuhManagerAddress:    strings.TrimSpace(v.GetString("wazuh.manager_address")),
+			WazuhManagerPort:       strings.TrimSpace(v.GetString("wazuh.manager_port")),
+			WazuhAgentVersion:      strings.TrimSpace(v.GetString("wazuh.agent_version")),
+			WazuhAgentSHA256:       strings.ToLower(strings.TrimSpace(v.GetString("wazuh.agent_sha256"))),
 		}
 
 		// Validate
@@ -186,10 +225,60 @@ func validateConfig(cfg Config) error {
 		errs = append(errs, "at least one OAuth provider must be fully configured: either Google (google.client.id + google.client.secret) or GitHub (github.client.id + github.client.secret)")
 	}
 
+	errs = append(errs, validateOpenBao(cfg)...)
+
 	if len(errs) > 0 {
 		return errors.New(strings.Join(errs, "; "))
 	}
 	return nil
+}
+
+var (
+	agentVersionRe = regexp.MustCompile(`^\d+\.\d+\.\d+$`)
+	sha256Re       = regexp.MustCompile(`^[0-9a-f]{64}$`)
+)
+
+// validateOpenBao requires all of the OpenBao and Wazuh settings or none of
+// them, and refuses to send the credentials in clear text.
+func validateOpenBao(cfg Config) []string {
+	var set, missing []string
+	for _, f := range []struct{ key, value string }{
+		{"openbao.addr", cfg.OpenBaoAddr},
+		{"openbao.role_id", cfg.OpenBaoRoleID},
+		{"openbao.secret_id", cfg.OpenBaoSecretID},
+		{"openbao.wazuh_secret_path", cfg.OpenBaoWazuhSecretPath},
+		{"wazuh.manager_address", cfg.WazuhManagerAddress},
+		{"wazuh.manager_port", cfg.WazuhManagerPort},
+		{"wazuh.agent_version", cfg.WazuhAgentVersion},
+		{"wazuh.agent_sha256", cfg.WazuhAgentSHA256},
+	} {
+		if f.value == "" {
+			missing = append(missing, envNameFromKey(f.key))
+		} else {
+			set = append(set, f.key)
+		}
+	}
+	if len(set) == 0 {
+		return nil
+	}
+	var errs []string
+	if len(missing) > 0 {
+		errs = append(errs, "openbao and wazuh settings must be set together; missing env "+strings.Join(missing, ", "))
+	}
+	if cfg.WazuhAgentVersion != "" && !agentVersionRe.MatchString(cfg.WazuhAgentVersion) {
+		errs = append(errs, "wazuh.agent_version must look like 1.2.3")
+	}
+	if cfg.WazuhAgentSHA256 != "" && !sha256Re.MatchString(cfg.WazuhAgentSHA256) {
+		errs = append(errs, "wazuh.agent_sha256 must be 64 hex characters")
+	}
+	if cfg.OpenBaoAddr != "" {
+		u, err := url.Parse(cfg.OpenBaoAddr)
+		local := err == nil && u.Scheme == "http" && (u.Hostname() == "localhost" || u.Hostname() == "127.0.0.1")
+		if err != nil || u.Host == "" || (u.Scheme != "https" && !local) {
+			errs = append(errs, "openbao.addr must be an https URL (http is allowed for localhost only)")
+		}
+	}
+	return errs
 }
 
 func envNameFromKey(key string) string {
