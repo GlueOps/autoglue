@@ -1,10 +1,11 @@
-import { useState, type FC } from "react"
+import { useEffect, useRef, useState, type FC } from "react"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
 import "rapidoc"
+import type { RapiDocElement } from "rapidoc"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card.tsx"
 import {
@@ -29,6 +30,21 @@ export const DocsPage: FC = () => {
   // is set between its creation and the spec loading.
   const [orgId, setOrgId] = useState(() => localStorage.getItem("autoglue.org") ?? "")
   const [rdThemeMode, setRdThemeMode] = useState<RdThemeMode>("auto")
+
+  // It also drops a key that changes while the spec is loading, so hand it the
+  // current one again once it is ready to take it.
+  const docsRef = useRef<RapiDocElement>(null)
+  useEffect(() => {
+    const el = docsRef.current
+    if (!el) return
+    const resend = () => {
+      const key = el.getAttribute("api-key-value")
+      el.setAttribute("api-key-value", key ?? "")
+      if (key === null) el.removeAttribute("api-key-value")
+    }
+    el.addEventListener("spec-loaded", resend)
+    return () => el.removeEventListener("spec-loaded", resend)
+  }, [])
 
   const appTheme = theme === "system" ? systemTheme : theme
   const autoTheme = appTheme === "dark" ? "dark" : "light"
@@ -108,6 +124,7 @@ export const DocsPage: FC = () => {
       </Card>
 
       <rapi-doc
+        ref={docsRef}
         id="autoglue-docs"
         spec-url="/swagger/openapi.json"
         server-url={apiServer}

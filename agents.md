@@ -283,7 +283,7 @@ docker run -p 8080:8080 --env-file .env autoglue
 
 ## API Documentation
 
-- **Swagger UI**: `http://localhost:8080/swagger/index.html`
+- **API reference**: `http://localhost:8080/docs`
 - **OpenAPI Spec**: `docs/openapi.yaml`
 - **SDK Documentation**: `sdk/ts/README.md`
 

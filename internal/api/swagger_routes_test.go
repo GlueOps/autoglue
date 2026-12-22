@@ -3,6 +3,7 @@ package api
 import (
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"testing"
 
@@ -34,16 +35,22 @@ func TestSwaggerRoutes(t *testing.T) {
 
 // The docs page runs with the user's session, so scripts may only come from us.
 func TestCSPAllowsNoThirdPartyScripts(t *testing.T) {
-	w := httptest.NewRecorder()
-	SecurityHeaders(http.NotFoundHandler()).ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/", nil))
-
-	for _, directive := range strings.Split(w.Header().Get("Content-Security-Policy"), "; ") {
-		if name, sources, _ := strings.Cut(directive, " "); name == "script-src" {
-			if strings.Contains(sources, "https:") {
-				t.Errorf("script-src allows a third party: %s", sources)
+	for env, allowed := range map[string][]string{
+		"production":  {"'self'", "'unsafe-inline'"},
+		"development": {"'self'", "'unsafe-inline'", "'unsafe-eval'", "http://localhost:5173"},
+	} {
+		t.Run(env, func(t *testing.T) {
+			for _, directive := range strings.Split(contentSecurityPolicy(env == "development"), "; ") {
+				if name, sources, _ := strings.Cut(directive, " "); name == "script-src" {
+					for _, source := range strings.Fields(sources) {
+						if !slices.Contains(allowed, source) {
+							t.Errorf("script-src allows %s", source)
+						}
+					}
+					return
+				}
 			}
-			return
-		}
+			t.Error("no script-src directive")
+		})
 	}
-	t.Error("no script-src directive")
 }

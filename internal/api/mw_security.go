@@ -20,44 +20,47 @@ func SecurityHeaders(next http.Handler) http.Handler {
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
 		w.Header().Set("Permissions-Policy", "geolocation=(), camera=(), microphone=(), interest-cohort=()")
 
-		if config.IsDev() {
-			// --- Relaxed CSP for Vite dev server & Google Fonts ---
-			// Allows inline/eval for React Refresh preamble, HMR websocket, and fonts.
-			// Tighten these as you move to prod or self-host fonts.
-			w.Header().Set("Content-Security-Policy", strings.Join([]string{
-				"default-src 'self'",
-				"base-uri 'self'",
-				"form-action 'self'",
-				// Vite dev & inline preamble/eval:
-				"script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:5173",
-				// allow dev style + Google Fonts
-				"style-src 'self' 'unsafe-inline' http://localhost:5173 https://fonts.googleapis.com",
-				"img-src 'self' data: blob:",
-				// Google font files
-				"font-src 'self' data: https://fonts.gstatic.com",
-				// HMR connections
-				"connect-src 'self' http://localhost:5173 ws://localhost:5173 ws://localhost:8080 https://api.github.com",
-				"frame-ancestors 'none'",
-			}, "; "))
-		} else {
-			// --- Strict CSP for production ---
-			// If you keep using Google Fonts in prod, add:
-			//   style-src ... https://fonts.googleapis.com
-			//   font-src  ... https://fonts.gstatic.com
-			// Recommended: self-host fonts in prod and keep these tight.
-			w.Header().Set("Content-Security-Policy", strings.Join([]string{
-				"default-src 'self'",
-				"base-uri 'self'",
-				"form-action 'self'",
-				"script-src 'self' 'unsafe-inline'",
-				"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-				"img-src 'self' data: blob:",
-				"font-src 'self' data: https://fonts.gstatic.com",
-				"connect-src 'self' ws://localhost:8080 https://api.github.com",
-				"frame-ancestors 'none'",
-			}, "; "))
-		}
+		w.Header().Set("Content-Security-Policy", contentSecurityPolicy(config.IsDev()))
 
 		next.ServeHTTP(w, r)
 	})
+}
+
+func contentSecurityPolicy(dev bool) string {
+	if dev {
+		// --- Relaxed CSP for Vite dev server & Google Fonts ---
+		// Allows inline/eval for React Refresh preamble, HMR websocket, and fonts.
+		// Tighten these as you move to prod or self-host fonts.
+		return strings.Join([]string{
+			"default-src 'self'",
+			"base-uri 'self'",
+			"form-action 'self'",
+			// Vite dev & inline preamble/eval:
+			"script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:5173",
+			// allow dev style + Google Fonts
+			"style-src 'self' 'unsafe-inline' http://localhost:5173 https://fonts.googleapis.com",
+			"img-src 'self' data: blob:",
+			// Google font files
+			"font-src 'self' data: https://fonts.gstatic.com",
+			// HMR connections
+			"connect-src 'self' http://localhost:5173 ws://localhost:5173 ws://localhost:8080 https://api.github.com",
+			"frame-ancestors 'none'",
+		}, "; ")
+	}
+	// --- Strict CSP for production ---
+	// If you keep using Google Fonts in prod, add:
+	//   style-src ... https://fonts.googleapis.com
+	//   font-src  ... https://fonts.gstatic.com
+	// Recommended: self-host fonts in prod and keep these tight.
+	return strings.Join([]string{
+		"default-src 'self'",
+		"base-uri 'self'",
+		"form-action 'self'",
+		"script-src 'self' 'unsafe-inline'",
+		"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+		"img-src 'self' data: blob:",
+		"font-src 'self' data: https://fonts.gstatic.com",
+		"connect-src 'self' ws://localhost:8080 https://api.github.com",
+		"frame-ancestors 'none'",
+	}, "; ")
 }
